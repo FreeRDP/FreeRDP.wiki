@@ -52,9 +52,11 @@ Syntax: /flag enables flag, +toggle or -toggle enables or disables toggle. /togg
 *    +compression (default:off)	Compression
 *    /shell               	Alternate shell
 *    /shell-dir           	Shell working directory
-*    /audio-mode:<mode>        	Audio output mode (mode can 0 - redirect locally, 1 - leave on server, 2 - none)
+*    /audio-mode:<mode>        	Audio output mode<br />
+				(mode can 0 - redirect locally, 1 - leave on server, 2 - none)
 *    /mic                 	Audio input (microphone)
-*    /network:&lt;type&gt;    	Network connection type (type can be modem, broadband[-low|-high], wan, lan, auto[detect]) 
+*    /network:&lt;type&gt;    	Network connection type<br />
+				(type can be modem, broadband[-low|-high], wan, lan, auto[detect]) 
 *    +clipboard (default:off)	Redirect clipboard
 *    +fonts (default:off) 	Smooth fonts (cleartype)
 *    +aero (default:off)  	Desktop composition
