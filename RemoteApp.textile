@@ -22,7 +22,7 @@ RemoteApp support was introduced in FreeRDP 1.0, so you should get the latest so
 
 *working_dir*: the working directory to use for running the application
 
-*arguments*: arguments to pass to be passed to the application when it is being launched
+*arguments*: arguments to pass to the application when it is being launched (it has to be allowed on the server explicitly)
 
 For instance, if you configure your server to export the command prompt, it will have the "cmd" alias by default. You could then get the windows command prompt with a command like this:
 
