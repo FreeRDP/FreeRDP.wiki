@@ -15,4 +15,13 @@ This API has the following limitations:
 * There is no way to know how many handles are available beforehand
 * HANDLEs can be passed as void*, but this requires platform-specific usage
 
-# New API
+# API Requirements
+
+Here is a list of requirements for a proper wait handle API:
+
+* Usage should be the same on all platforms for the regular cases
+* The application must be free to obtain the handles to do the waiting
+* Wrapping of file descriptors in event handles must be made possible
+* Extraction of internal file descriptors from event handles is possible
+* The API must support providing a list of wait handles, not just one handle
+* Repeating code which waits on handles across platforms is acceptable
