@@ -6,8 +6,8 @@ In the non-Windows world, file descriptors + select/poll/epoll are the norm. How
 # Deprecated API
 Historically, the API provided by FreeRDP was the following:
 
-BOOL freerdp_get_fds(freerdp* instance, void** rfds, int* rcount, void** wfds, int* wcount);
-BOOL freerdp_check_fds(freerdp* instance);
+`BOOL freerdp_get_fds(freerdp* instance, void** rfds, int* rcount, void** wfds, int* wcount);`
+`BOOL freerdp_check_fds(freerdp* instance);`
 
 This API has the following limitations:
 * It was designed with file descriptors in mind
@@ -28,6 +28,6 @@ Here is a list of requirements for a proper wait handle API:
 
 # New API
 
-DWORD freerdp_get_event_handles(rdpContext* context, HANDLE* events);
-BOOL freerdp_check_event_handles(rdpContext* context);
+`DWORD freerdp_get_event_handles(rdpContext* context, HANDLE* events);`
+`BOOL freerdp_check_event_handles(rdpContext* context);`
 
