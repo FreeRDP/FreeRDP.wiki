@@ -24,4 +24,4 @@ Here is a list of requirements for a proper wait handle API:
 * Wrapping of file descriptors in event handles must be made possible
 * Extraction of internal file descriptors from event handles is possible
 * The API must support providing a list of wait handles, not just one handle
-* Repeating code which waits on handles across platforms is acceptable
+* Repeating code which waits on handles across applications is acceptable
