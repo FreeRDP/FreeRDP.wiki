@@ -1,0 +1,18 @@
+This page discusses the evolution of the FreeRDP wait handle API.
+
+**Portability**
+In the non-Windows world, file descriptors + select/poll/epoll are the norm. However, file descriptors are not usable on Windows in the way which we would need them, making them unsuitable as the primary form of wait handle. In the Windows world, waitable object HANDLEs are passed to WaitForSingleObject/WaitForMultipleObjects. This is the strategy used and preferred in FreeRDP/WinPR.
+
+**Deprecated API**
+Historically, the API provided by FreeRDP was the following:
+
+BOOL freerdp_get_fds(freerdp* instance, void** rfds, int* rcount, void** wfds, int* wcount);
+BOOL freerdp_check_fds(freerdp* instance);
+
+This API has the following limitations:
+* It was designed with file descriptors in mind
+* There is no way to prevent writing beyond the end of the lists
+* There is no way to know how many handles are available beforehand
+* HANDLEs can be passed as void*, but this requires platform-specific usage
+
+**New API**
