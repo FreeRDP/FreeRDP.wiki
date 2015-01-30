@@ -7,6 +7,7 @@ In the non-Windows world, file descriptors + select/poll/epoll are the norm. How
 Historically, the API provided by FreeRDP was the following:
 
 `BOOL freerdp_get_fds(freerdp* instance, void** rfds, int* rcount, void** wfds, int* wcount);`
+
 `BOOL freerdp_check_fds(freerdp* instance);`
 
 This API has the following limitations:
@@ -14,6 +15,7 @@ This API has the following limitations:
 * There is no way to prevent writing beyond the end of the lists
 * There is no way to know how many handles are available beforehand
 * HANDLEs can be passed as void*, but this requires platform-specific usage
+* The counts is really an index in the file descriptor set, not a count
 
 # API Requirements
 
@@ -29,5 +31,7 @@ Here is a list of requirements for a proper wait handle API:
 # New API
 
 `DWORD freerdp_get_event_handles(rdpContext* context, HANDLE* events);`
+
 `BOOL freerdp_check_event_handles(rdpContext* context);`
 
+freerdp_get_event_handles returns the number of event handles. To query the number of event handles without writing them to an event handle array, set HANDLE* events to NULL.
