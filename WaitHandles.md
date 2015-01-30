@@ -34,4 +34,11 @@ Here is a list of requirements for a proper wait handle API:
 
 `BOOL freerdp_check_event_handles(rdpContext* context);`
 
-freerdp_get_event_handles returns the number of event handles. To query the number of event handles without writing them to an event handle array, set HANDLE* events to NULL.
+freerdp_get_event_handles returns the number of event handles. To query the number of event handles without writing them to an event handle array, set HANDLE* events to NULL. As the function names imply, the handles returned are event handles, or at least handles that can be used like event handles.
+
+To wrap a file descriptor in an event handle, CreateFileDescriptorEvent() can be used.
+To extract a file descriptor from an event handle, GetEventWaitObject() can be used.
+
+In the vast majority of cases, the strategy will be to obtain event handles, wait on them with WaitForMultipleObjects, and then check either individual handles or group of handles with WaitForSingleObject/WaitForMultipleObjects to identify which ones are set and then call the associated function.
+
+The double checking is necessary because there is no way to ensure that a single event out of the list was set when WaitForMultipleObjects returned. The status code only tells you the lowest index out of the indices of set events. If you rely on the status code, you can possibly lose events if more than one event are set at the same time.
