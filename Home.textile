@@ -2,7 +2,7 @@
 
 * "Howto report a Bug":wiki/BugReporting
 * "New command line":wiki/CommandLineInterface
-* "Pre-Build":wiki/PreBuilds
+* "Pre-Builds":wiki/PreBuilds
 * "Compilation":wiki/Compilation
 * "clang scan-build":wiki/clang-scan-build
 * "Manuals":wiki/manuals
