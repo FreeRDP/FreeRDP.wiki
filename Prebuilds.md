@@ -5,6 +5,8 @@ There are "nightly builds" available for the following distributions:
 * Fedora: https://ci.freerdp.com/job/freerdp-nightly-rpm-mock/
 * OpenSUSE: https://ci.freerdp.com/job/freerdp-nightly-rpm-build/
 
+The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
+
 # Windows
 * http://www.cloudbase.it/freerdp-for-windows-nightly-builds/
 * Nightly static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
