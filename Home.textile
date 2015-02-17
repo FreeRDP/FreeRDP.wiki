@@ -2,10 +2,11 @@
 
 * "Howto report a Bug":wiki/BugReporting
 * "Pre-Builds":wiki/PreBuilds
-* "New command line":wiki/CommandLineInterface
 * "Compilation":wiki/Compilation
-* "clang scan-build":wiki/clang-scan-build
 * "Manuals":wiki/manuals
+* "Frequently Asked Questions - FAQ":wiki/FAQ
+* "New command line":wiki/CommandLineInterface
+* "clang scan-build":wiki/clang-scan-build
 * "Eclipse IDE":wiki/Eclipse
 * "Coding Guidelines":wiki/Coding-Guidelines
 * "Reference Documentation":wiki/Reference-Documentation
@@ -24,4 +25,3 @@
 * "Wireshark Development":wiki/Wireshark-Development
 * "Windows GDI":wiki/Windows-GDI
 * "Windows Media Center":wiki/Windows-Media-Center
-* "Frequently Asked Questions - FAQ":wiki/FAQ
