@@ -5,7 +5,8 @@
         - [Server-Transport](#server-transport)
 - [Clients](#clients)
     - [X11: xfreerdp](#x11-xfreerdp)
-        - [Smart-Sizing](#smart-sizing)
+        - [Fullscreen](#fullscreen)
+        - [Smart Sizing](#smart-sizing)
 - [Virtual Channels](#virtual-channels)
     - [File System](#file-system)
     - [Smartcard](#smartcard)
@@ -97,7 +98,11 @@
 
 ## X11: xfreerdp
 
-### Smart-Sizing
+### Fullscreen
+- fixme
+- fixme
+
+### Smart Sizing
 - Microsoft's description of that feature: http://blogs.msdn.com/b/rds/archive/2008/08/07/smart-sizing-the-ts-client.aspx
 - Support in FreeRDP was added with this PR: https://github.com/FreeRDP/FreeRDP/pull/2240
 
