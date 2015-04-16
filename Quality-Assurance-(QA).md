@@ -99,8 +99,12 @@
 ## X11: xfreerdp
 
 ### Fullscreen
-- fixme
-- fixme
+- FIXME: multi-head test setup howto (xrandr, fakexinerama, Xephyr, ...)
+- FIXME: description and various test cases for /f
+- FIXME: description and various test cases for /span
+- FIXME: description and various test cases for /multimon
+- FIXME: description and various test cases for /multimon /monitors:n1,n2,...
+- FIXME: description and test cases for full screen toggling (Ctrl+Alt+Enter)
 
 ### Smart Sizing
 - Microsoft's description of that feature: http://blogs.msdn.com/b/rds/archive/2008/08/07/smart-sizing-the-ts-client.aspx
