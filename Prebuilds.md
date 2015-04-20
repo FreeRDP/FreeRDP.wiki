@@ -12,4 +12,4 @@ The nightly builds are installed into /opt/freerdp-nightly and can be installed 
 * Nightly static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
 
 # Mac
-* [Homebrew](http://brew.sh/) has a formula for FreeRDP. Just ```brew install freerdp```. If you want to build the latest FreeRDP master use the --HEAD option.
+* [Homebrew](http://brew.sh/) has a formula for FreeRDP in the homebrew/x11 tap. Once the tap is activated just ```brew install freerdp```. If you want to build the latest FreeRDP master use the --HEAD option.
