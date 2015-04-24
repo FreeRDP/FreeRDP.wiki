@@ -12,6 +12,7 @@
 * "Reference Documentation":wiki/Reference-Documentation
 * "Network Level Authentication":wiki/Network-Level-Authentication
 * "Git Version Control":wiki/Git-Version-Control
+* "QA for Developers/Testers":wiki/Quality-Assurance-(QA)
 * "Multimedia Redirection":wiki/Multimedia-Redirection
 * "RemoteApp":wiki/RemoteApp
 * "RemoteFX":wiki/RemoteFX
