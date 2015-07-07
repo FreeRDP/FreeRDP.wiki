@@ -162,6 +162,13 @@
 - Channel name: TSMF
 - Specification: [MS-RDPEV](https://msdn.microsoft.com/en-us/library/dd342975.aspx)
 
+1. setup a windows server to support video redirection
+2. set the WLOG_FILTER environment variable to *com.freerdp.channels.tsmf.client:DEBUG*, and launch xfreerdp with /bpp:32 /multimedia:audio:*system*, *system* can be pulse or alsa
+3. watch a movie with Window Media Player, the movie should be encoded with a codec that is supported locally (hint: it's not the case with the wild life sample shipped with Seven)
+4. you should see some debug messages from the TSMF channel, the server-side load should be very low
+
+
+
 ## Remote Programs
 - Channel name: rail
 - Specification: [MS-RDPERP](https://msdn.microsoft.com/en-us/library/cc242568.aspx)
