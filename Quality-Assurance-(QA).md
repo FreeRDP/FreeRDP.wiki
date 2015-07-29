@@ -214,3 +214,4 @@ Remote assistance requires the multiparty channel therefore the following test s
 xfreerdp Invitation.msrcIncident /assistance:XXXXXXXXXXXX
 ```
 * If everything works as expected the remote assistance should start and the mirrored display should be shown.
+* To test "remote control" press "ctrl+alt+c" in xfreerdp the shadowed session should get a prompt to allow control. If it works it's possible to control the desktop in xfreerdp.
