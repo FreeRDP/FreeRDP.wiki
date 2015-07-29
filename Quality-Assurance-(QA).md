@@ -200,3 +200,17 @@
 ## Remote Assistance Protocol
 - Channel name: Multiple: "RC_CTL", "70", "71", ".", "1000.", "RA_FX" 
 - Specification: [MS-RA](https://msdn.microsoft.com/en-us/library/cc240013.aspx)
+
+Remote assistance requires the multiparty therefore the following test should cover the main parts of both (this was tested with Windows 7):
+* connect to the windows host
+* Start the Windows Remote Assistance and execute the following steps
+ * "Invite someone you trust to help"
+ * "Save this invitation as file"
+ * copy/remind the password
+* copy the saved file to the test PC where FreeRDP is run\
+* keep the windows 7 connection open
+* on the test PC start xfreerdp with the incident file as first and with the assistance password as second parameter
+```
+xfreerdp Invitation.msrcIncident /assistance:XXXXXXXXXXXX
+```
+* If everything works as expected the remote assistance should start and the mirrored display should be shown.
