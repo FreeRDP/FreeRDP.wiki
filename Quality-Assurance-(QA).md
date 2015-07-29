@@ -201,7 +201,7 @@
 - Channel name: Multiple: "RC_CTL", "70", "71", ".", "1000.", "RA_FX" 
 - Specification: [MS-RA](https://msdn.microsoft.com/en-us/library/cc240013.aspx)
 
-Remote assistance requires the multiparty therefore the following test should cover the main parts of both (this was tested with Windows 7):
+Remote assistance requires the multiparty channel therefore the following test should cover the main parts of both channels (this was tested with Windows 7):
 * connect to the windows host
 * Start the Windows Remote Assistance and execute the following steps
  * "Invite someone you trust to help"
