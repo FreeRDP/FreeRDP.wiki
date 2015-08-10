@@ -32,9 +32,9 @@ If you already have cygwin installed, it might be easier to install git on cygwi
 
 "cygwin git":http://cygwin.com/cgi-bin2/package-cat.cgi?file=git/git-1.7.4-1&grep=git-core
 
-An easy to install command-line git client for Windows is msysgit:
+An easy to install command-line git client for Windows is Git for Windows:
 
-"msysgit":http://code.google.com/p/msysgit/
+"Git for Windows":http://msysgit.github.io/
 
 However, if you intend to use git frequently on Windows, you may want to take a look at Git Extensions, a very nice git gui with full native Windows integration:
 
