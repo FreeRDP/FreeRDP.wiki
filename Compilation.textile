@@ -84,6 +84,12 @@ cacert  known_hosts
 
 CA certificates can be added to ~/.freerdp/cacert for additional trusted CAs.
 
+h4. Uninstall:
+
+To uninstall by deleting all created files run:
+
+@sudo xargs rm < install_manifest.txt@
+
 h2. Mac OS X Specifics
 
 h3. Using a package manager
