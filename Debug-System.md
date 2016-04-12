@@ -1,4 +1,5 @@
-**This page is obsolete for debugging/tracing winpr's wlog is now used all over FreeRDP**
+**This page is obsolete for debugging/tracing winpr's wlog is now used all over FreeRDP. Basic debugging can be enabled by setting the environment variable WLOG_LEVEL=DEBUG or TRACE (in the latter case also packages are dumped (to /tmp/.wlog iirc).**
+
 
 FreeRDP and WinPR need a new debug system. The current utils are defined as macros in <freerdp/utils/debug.h>. The problem, however, is that it we are including config.h in private header files in order to define debug macros in a semi-automated manner. This should not be the case: debug macros should be easily defined within source files, not header files.
 
