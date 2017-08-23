@@ -23,7 +23,7 @@ Note that debugging needs a rework [[Debug-System]]
 
 To show the used BuildOptions for a binary build just use the cmd line parameter /buildconfig.
 
-`
+
    freerdp-binary /buildconfig
 
    This is FreeRDP version 2.0.0-dev (git 1dbd2d2)
@@ -32,4 +32,3 @@ Build type:          Release
 CFLAGS:              -fomit-frame-pointer -fmessage-length=0 -grecord-gcc-switches -O2 -Wall -D_FORTIFY_SOURCE=2 -fstack-protector -funwind-tables -fasynchronous-unwi
 Compiler:            GNU, 4.8.3
 Target architecture: x64
-`
