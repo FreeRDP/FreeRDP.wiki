@@ -13,4 +13,4 @@ The nightly builds are installed into /opt/freerdp-nightly and can be installed 
 
 # Mac
 * [Homebrew](http://brew.sh/) has a formula for FreeRDP in the homebrew/x11 tap. Once the tap is activated just ```brew install freerdp```. If you want to build the latest FreeRDP master use the --HEAD option.
-* [MacPorts](https://www.macports.org/) includes freerdp as well: ```port install freerdp```.
+* [MacPorts](https://www.macports.org/) includes freerdp as well: ```sudo port install FreeRDP```.
