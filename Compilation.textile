@@ -94,7 +94,7 @@ To uninstall by deleting all created files run:
 
 @sudo xargs rm < install_manifest.txt@
 
-h2. Mac OS X Specifics
+h2. macOS Specifics
 
 h3. Using a package manager
 
@@ -110,8 +110,8 @@ sudo brew link freerdp
 
 h3. Compiling from sources
 
-You'll need cmake in order to build sourc.
-Install it if you don't have it already then to make a universal binary build, use:
+You'll need cmake in order to build from source.
+Install it if you don't have it already, then to make a universal binary build, use:
 
 @cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64" . && make@
 
@@ -127,7 +127,7 @@ bc. sudo port install ffmpeg-devel
 
 or compiling it from sources by following instructions at http://www.martinlos.com/?p=41 - tested on Mountain Lion.
 
-If attempting to compile for media redirection on mac, and enabling ffmpeg using cmake, make sure ffmpeg configure is run with --arch=x86_64.  For example, the following is a working configuration step before running make for ffmpeg:
+If attempting to compile for media redirection on Mac, and enabling ffmpeg using cmake, make sure ffmpeg configure is run with --arch=x86_64.  For example, the following is a working configuration step before running make for ffmpeg:
 
 bc. ./configure --enable-runtime-cpudetect --enable-libxvid --arch=x86_64 --disable-stripping --enable-gpl \
   --enable-nonfree --cc=clang --extra-cflags="-I/sw64/include -m64" --extra-ldflags=-m64 --enable-libmp3lame \
@@ -150,7 +150,7 @@ FreeRDP can be compiled for Windows (32/64 Bit) on a Linux system using the Ming
 
 1. Install the Mingw-cross compilers (most Linux distros offer binary packages for Mingw in their repos). On older distros you may need to compile the latest version of Mingw from source. If you want to create 32 Bit binaries only, then Mingw32 is sufficient, otherwise you should install Mingw-w64. 
 
-2. Download the latest version of openssl (http://www.openssl.org/), compile it using the Mingw cross-compilers and install it. Instructions how to do this can be found on http://www.blogcompiler.com/.
+2. Download the latest version of openssl (https://www.openssl.org/), compile it using the Mingw cross-compilers and install it. Instructions how to do this can be found on http://www.blogcompiler.com/.
 
 3. Download FreeRDP and unpack the source archive. Create a subdirectory in the FreeRDP source tree called "mingw_build" where FreeRDP will be build. Open a terminal and goto this directory. Enter the command
 
