@@ -1,13 +1,13 @@
-# Build on OS X with MacPorts
+# Build on macOS with MacPorts
 
 ## Requirements
 
-[Working MacPorts setup](http://www.macports.org/install.php)
+[Working MacPorts setup](https://www.macports.org/install.php)
 
-### Install build-dependencies
+### Install build dependencies
 
-`sudo port install git-core ffmpeg-devel`
+`sudo port install git ffmpeg-devel`
 
-then install from source, or just install it via macports
+then install from source, or just install it via MacPorts:
 
-`sudo port install freerdp`
+`sudo port install FreeRDP`
