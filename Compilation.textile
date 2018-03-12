@@ -33,8 +33,8 @@ where cunit is for the unit tests, directfb is for dfreerdp, xmlto is for man pa
 
 h4. Build a nightly package
 
-bc. ln -s packaging/deb/freerdp-nightly debian
-bc. dpkg-buildpackage
+@ln -s packaging/deb/freerdp-nightly debian@
+@dpkg-buildpackage@
 
 h4. Generate makefiles:
 
