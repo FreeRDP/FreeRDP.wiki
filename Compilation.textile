@@ -11,15 +11,10 @@ h4. Install the suggested base dependencies:
 
 _debian based_
 
-bc. sudo apt-get install build-essential git-core debhelper cdbs dpkg-dev autotools-dev cmake pkg-config xmlto libssl-dev docbook-xsl xsltproc libxkbfile-dev libx11-dev libwayland-dev libxrandr-dev libxi-dev libxrender-dev libxext-dev libxinerama-dev libxfixes-dev libxcursor-dev libxv-dev libxdamage-dev libxtst-dev libcups2-dev libpcsclite-dev libasound2-dev libpulse-dev libavcodec-dev libavutil-dev libjpeg-dev libgsm1-dev libusb-1.0-0-dev libudev-dev libdbus-glib-1-dev uuid-dev libxml2-dev libgstreamer1.0-dev libgstreamer0.10-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base0.10-dev
+bc. sudo apt-get install build-essential git-core debhelper cdbs dpkg-dev autotools-dev cmake pkg-config xmlto libssl-dev docbook-xsl xsltproc libxkbfile-dev libx11-dev libwayland-dev libxrandr-dev libxi-dev libxrender-dev libxext-dev libxinerama-dev libxfixes-dev libxcursor-dev libxv-dev libxdamage-dev libxtst-dev libcups2-dev libpcsclite-dev libasound2-dev libpulse-dev libjpeg-dev libgsm1-dev libusb-1.0-0-dev libudev-dev libdbus-glib-1-dev uuid-dev libxml2-dev libgstreamer1.0-dev libgstreamer0.10-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base0.10-dev
 
 
 Building 1.0.1 or master requires:
-
-or building the nightly package configuration
-
-bc. ln -s packaging/deb/freerdp-nightly debian
-bc. dpkg-buildpackage
 
 @sudo apt-get install libavutil-dev libavcodec-dev@
 
@@ -35,6 +30,11 @@ _debian based_
 @sudo apt-get install libcunit1-dev libdirectfb-dev xmlto doxygen libxtst-dev@
 
 where cunit is for the unit tests, directfb is for dfreerdp, xmlto is for man pages, and doxygen for API documentation.
+
+h4. Build a nightly package
+
+bc. ln -s packaging/deb/freerdp-nightly debian
+bc. dpkg-buildpackage
 
 h4. Generate makefiles:
 
