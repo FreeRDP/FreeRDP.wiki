@@ -10,7 +10,7 @@ There are several options you can specify when you create the Makefiles/Project 
 * -DWITH_THIRD_PARTY=ON : Enable builing of third-party code located in third-party
 * -DWITH_JPEG=OFF : Disable jpeg codec
 * -DWITH_X11=OFF : When OFF, don't link against X11 (useful when redistributing library files)
-* -DWITH_CUNIT=ON : When ON, create makefiles for building unit tests, runnable with "make test"
+* -DWITH_CUNIT=ON : When ON, create makefiles for building unit tests, runnable with "make test"; “make test” requires -DBUILD_TESTING=ON
 * -DWITH_SERVER=ON : When on, it creates make files for server libs
 * -DWITH_XKBFILE=OFF : When on, keyboard detection is via xkbfile. When off, other keymaps are loaded. The default changed to ON recently. For MacOS Systems, OFF works better
 
