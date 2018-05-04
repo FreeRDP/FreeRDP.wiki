@@ -36,7 +36,7 @@ E.g.: `xfreerdp --plugin rdpsnd --data alsa latency:50 -- --plugin drdynvc --dat
 
 `--plugin rdpdr --data disk:<Name>:<Path> --` - redirect system **\<Path\>** as disk with name **\<Name\>**
 
-Note: With freerdp version 1.0.2 the parameter "disk" is going to be replaced by "drive" for compatibility reasons to MS RDP. 
+Note: In newer freerdp versions, the "disk" parameter has been replaced by "drive" for compatibility reasons to MS RDP. 
 
 * smartcard
 
