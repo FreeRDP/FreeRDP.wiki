@@ -16,3 +16,6 @@ Use the ``--data latency:X --`` argument to specify the audio latency.  X is in 
 Example command line:
 
 ``xfreerdp -u user --no-nla -f --plugin rdpsnd --data latency:50 -- 192.168.x.x``
+
+## Windows client does not provide any output
+Windows does not allow terminal output from an application. Try ``wfreerdp.exe >log.txt 2>&1`` to redirect the output to a file.
