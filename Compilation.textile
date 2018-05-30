@@ -16,7 +16,7 @@ bc. sudo apt-get install build-essential git-core debhelper cdbs dpkg-dev autoto
 
 Building 1.0.1 or master requires:
 
-@sudo apt-get install libavutil-dev libavcodec-dev@
+@sudo apt-get install libavutil-dev libavcodec-dev libavresample-dev@
 
 _rhel based_
 
