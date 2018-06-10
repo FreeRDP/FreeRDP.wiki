@@ -123,6 +123,21 @@ To make a 64-bit only binary:
 
 @cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=x86_64" . && make@
 
+h3. OpenSSL in MacOS
+
+If you got CMake error about OpenSSL
+
+bc. CMake Error at /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+  Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the
+  system variable OPENSSL_ROOT_DIR (missing: OPENSSL_INCLUDE_DIR)
+Call Stack (most recent call first):
+  /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  cmake/FindOpenSSL.cmake:333 (find_package_handle_standard_args)
+
+try to setup OpenSSL environment variables while configuring build. For example, using OpenSSL libraries from Homebrew:
+
+bc. cmake -DCMAKE_BUILD_TYPE=Debug -DWITH_SSE2=ON -DOPENSSL_ROOT_DIR=$(brew --prefix openssl) -DOPENSSL_LIBRARIES=$(brew --prefix openssl) -DDOPENSSL_CRYPTO_LIBRARY=$(brew --prefix openssl)/lib/libcrypto.dylib -DOPENSSL_SSL_LIBRARY=$(brew --prefix openssl)/lib/libssl.dylib .
+
 h3. If you are interested in trying out multimedia redirection on a Mac, use the following steps:
 
 Install ffmpeg, using MacPorts:
