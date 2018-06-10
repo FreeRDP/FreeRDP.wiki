@@ -136,7 +136,9 @@ Call Stack (most recent call first):
 
 try to setup OpenSSL environment variables while configuring build. For example, using OpenSSL libraries from Homebrew:
 
-bc. cmake -DCMAKE_BUILD_TYPE=Debug -DWITH_SSE2=ON -DOPENSSL_ROOT_DIR=$(brew --prefix openssl) -DOPENSSL_LIBRARIES=$(brew --prefix openssl) -DDOPENSSL_CRYPTO_LIBRARY=$(brew --prefix openssl)/lib/libcrypto.dylib -DOPENSSL_SSL_LIBRARY=$(brew --prefix openssl)/lib/libssl.dylib .
+bc. export PKG_CONFIG_PATH=$(brew --prefix)/opt/openssl/lib/pkgconfig
+cmake .
+cmake --build .
 
 h3. If you are interested in trying out multimedia redirection on a Mac, use the following steps:
 
