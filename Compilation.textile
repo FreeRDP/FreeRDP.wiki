@@ -125,7 +125,7 @@ To make a 64-bit only binary:
 
 h3. OpenSSL in MacOS
 
-If you got CMake error about OpenSSL
+If you've got CMake error about OpenSSL
 
 bc. CMake Error at /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
   Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the
