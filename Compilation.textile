@@ -47,7 +47,7 @@ h4. Generating makefiles using cmake:
 
 FreeRDP uses cmake to create the Makefiles necessary to build the project. The following cmake command turns on some common options (including USB redirect and various sound subsystems)
 
-@cmake -DWITH_SSE2=ON -DCHANNEL_URBDRC_CLIENT=ON -DWITH_URBDRC_CLIENT=ON  -DBUILTIN_CHANNELS=ON -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_PULSE=ON -DWITH_FAAC=ON .@
+@cmake -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON .@
 
 Review the output of your cmake command *carefully*: if you're hoping to use a feature of FreeRDP, cmake must have that feature turned on (typically with a -DWITH_XXX=ON), and it also must find all the necessary files for that feature to be built. This will often include extra -dev or -devel packages which provide specific header files for the compilers used.
 At this point, you can use "ccmake ." to list the options available to be switched on.
