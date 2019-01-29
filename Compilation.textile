@@ -7,6 +7,13 @@ cd FreeRDP
 
 h2. Linux Specifics
 
+h4. Flatpak
+
+* Install `org.freedesktop.Platform//18.08`
+* Install `org.freedesktop.Sdk//18.08`
+* Run `flatpak-builder <build dir> packaging/flatpak/com.freerdp.FreeRDP.json`
+* You're done!
+
 h4. Install the suggested base dependencies:
 
 _debian based_
