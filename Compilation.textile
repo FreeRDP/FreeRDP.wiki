@@ -223,8 +223,8 @@ TODO
 
 h3. FreeRDP
 
-# `cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release`
-# `cmake --build <path to build dir> --target install`
+# ```cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release```
+# ```cmake --build <path to build dir> --target install```
 
 h1. Compiling with Visual C++ 2010 Express
 See "this page":https://github.com/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010 and 2012 32/64 bit builds See "this page":https://github.com/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
