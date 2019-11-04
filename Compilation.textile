@@ -222,8 +222,8 @@ h3. FFMPEG
 TODO
 
 h3. FreeRDP
-#<pre><code>cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release</code></pre>
-#<pre><code>cmake --build <path to build dir> --target install</code></pre>
+<code>cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release</code>
+<code>cmake --build <path to build dir> --target install</code>
 
 
 h1. Compiling with Visual C++ 2010 Express
