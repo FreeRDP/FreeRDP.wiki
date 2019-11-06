@@ -2,7 +2,7 @@ h1. Coding Guidelines
 
 h2. Formatting
 
-FreeRDP uses a `.clang-format` file to check conformity of the code with our guidelines.
+FreeRDP uses a <code>.clang-format</code> file to check conformity of the code with our guidelines.
 * You need a recent version of "clang-format":https://releases.llvm.org/download.html installed for local formatting.
 
 * you can use "git-clang-format":https://github.com/llvm-mirror/clang/blob/master/tools/clang-format/git-clang-format file to set up your local clone to allow reformatting your changes with <pre><code>git clang-format</code></pre>
