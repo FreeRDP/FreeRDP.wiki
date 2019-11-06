@@ -1,5 +1,13 @@
 h1. Coding Guidelines
 
+h2. Formatting
+
+FreeRDP uses a `.clang-format` file to check conformity of the code with our guidelines.
+* You need a recent version of "clang-format":https://releases.llvm.org/download.html installed for local formatting.
+
+* you can use "git-clang-format":https://github.com/llvm-mirror/clang/blob/master/tools/clang-format/git-clang-format file to set up your local clone to allow reformatting your changes with <pre><code>git clang-format</code></pre>
+
+
 The FreeRDP coding guidelines are mostly based on the previous coding guidelines for rdesktop, but have changed over time. In terms of writing portable C code, the Wireshark project provides good guidelines in section 1.1 "Code Style" of their "README.developer":http://anonsvn.wireshark.org/viewvc/trunk/doc/README.developer?revision=HEAD.
 
 h2. Naming Conventions
