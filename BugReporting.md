@@ -18,6 +18,8 @@ To save time and help us identify the issue a bug report should at least contain
 * if you built it yourself add some notes which branch you have used, also your cmake parameters can help
 * extra information helping us to find the bug
 
+**Questions / Discussions / everything that is no issue/bug**
+
 If you have question join us in irc (#freerdp on freenode) or write a mail to our mailing list. (See [https://www.freerdp.com](https://www.freerdp.com)) 
 
 **Thank you for reporting a bug!**
