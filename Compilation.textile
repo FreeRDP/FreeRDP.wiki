@@ -1,3 +1,9 @@
+h4. Table of Contents
+# "Compilation":#compilation
+## "Linux":#linux-specifics
+## "macOS":#macos-specifics
+## "Windows":#compiling-for-visual-studio-or-windows-sdk
+
 h1. Compilation 
 
 First, you'll need to get the sources. Everything below assumes you'll have checked out the FreeRDP sources and you're now in the source dir:
@@ -176,9 +182,9 @@ sudo ./configure --with-udev-rules-dir=/usr/local/lib/udev/rules.d \
   --with-mac-version-min=10.8
 sudo make install
 
-h1. Compiling for Visual Studio or Windows SDK
+h2. Compiling for Visual Studio or Windows SDK
 
-h2. Prerequisites
+h3. Prerequisites
 
 * Visual Studio or Windows SDK
 * "meson":https://mesonbuild.com/ (also contains 'ninja')
@@ -189,44 +195,42 @@ h2. Prerequisites
 * "openssl":https://www.openssl.org
 * "freerdp":https://github.com/FreeRDP/FreeRDP
 
-h2. Obtaining the source
+h3. Obtaining the source
 
 This will check out current master of dependencies. If specific 
 <pre>git clone https://github.com/cisco/openh264.git -b<branch|tag>
 git clone https://github.com/openssl/openssl.git -b<branch|tag>
 git clone https://github.com/FreeRDP/freerdp.git -b<branch|tag></pre>
 
-h2. Preparing the build
+h3. Preparing the build
 
 # Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
 ## Ensure the correct environment is used (32 or 64 bit)
 # Add `meson`, `nasm`, `perl` and `cmake` binary directories to the path (e.g. `set PATH=c:\program files\cmake\bin;%PATH%`, ...)
 
-h2. Building
+h3. Building
 
-h3. OpenH264
+h4. OpenH264
 
-# `meson setup <path to source> <path to build directory>`
-# `meson configure <path to build directory> -Dprefix=<path to install directory> -Dbuildtype=release`
-# `ninja install`
+<pre><code>meson setup <path to source> <path to build directory>
+meson configure <path to build directory> -Dprefix=<path to install directory> -Dbuildtype=release
+ninja install</pre></code>
 
-h3. OpenSSL
+h4. OpenSSL
 
-# `cd  <path to build directory>`
-# `perl <path to source>/Configure shared --prefix=<path to install directory> VC-WIN32` (or `VC-WIN64A` for 64 bit builds)
-# `nmake depend`
-# `nmake install_dev`
+<pre><code>cd  <path to build directory>
+perl <path to source>/Configure shared --prefix=<path to install directory> VC-WIN32 (or `VC-WIN64A` for 64 bit builds)
+nmake depend
+nmake install_dev</pre></code>
 
-h3. FFMPEG
+h4. FFMPEG
 
 TODO
 
-h3. FreeRDP
-<pre><code>cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release</code></pre>
-<pre><code>cmake --build <path to build dir> --target install</code></pre>
+h4. FreeRDP
 
+<pre><code>cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release
+cmake --build <path to build dir> --target install</code></pre>
 
-h1. Compiling with Visual C++ 2010 Express
-See "this page":https://github.com/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010 and 2012 32/64 bit builds See "this page":https://github.com/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
-
-* "Mac OS X with MacPorts":wiki/Mac_OS_X_MacPorts
+* "Windows with Visual C 2010":/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010
+* "Windows Visual C 2012":/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
