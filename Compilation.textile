@@ -25,7 +25,7 @@ h3. Traditional packages (`deb` and `rpm`)
 
 h4. Nightly build for debian based systems
 
-@apt build-dep freerdp-x11@ or @apt build-dep freerdp2-x11@
+@sudo apt build-dep freerdp-x11@ or @sudo apt build-dep freerdp2-x11@
 
 @ln -s packaging/deb/freerdp-nightly debian@
 @dpkg-buildpackage@
