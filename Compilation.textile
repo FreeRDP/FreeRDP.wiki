@@ -13,13 +13,22 @@ cd FreeRDP
 
 h2. Linux Specifics
 
-h4. Flatpak
+h3. Build a Flatpak
 
 * Install <pre><code>flatpak</code></pre> and configure "flathub.org":https://flatpak.org/setup/
 ** Install <pre><code>flatpak install flathub org.freedesktop.Platform//18.08</code></pre>
 ** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//18.08</code></pre>
 * Run <pre><code>flatpak-builder <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
 * You're done!
+
+h3. Traditional packages (`deb` and `rpm`)
+
+h4. Nightly build for debian based systems
+
+@apt build-dep freerdp-x11@ or @apt build-dep freerdp2-x11@
+
+@ln -s packaging/deb/freerdp-nightly debian@
+@dpkg-buildpackage@
 
 h4. Install the suggested base dependencies:
 
@@ -51,11 +60,6 @@ _debian based_
 @sudo apt-get install libcunit1-dev libdirectfb-dev xmlto doxygen libxtst-dev@
 
 where cunit is for the unit tests, directfb is for dfreerdp, xmlto is for man pages, and doxygen for API documentation.
-
-h4. Build a nightly package
-
-@ln -s packaging/deb/freerdp-nightly debian@
-@dpkg-buildpackage@
 
 h4. Generating makefiles using cmake:
 
