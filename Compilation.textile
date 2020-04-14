@@ -132,9 +132,9 @@ bc. sudo port install FreeRDP
 
 FreeRDP is now available as a homebrew recipe.
 
-bc. brew tap homebrew/x11
 brew install freerdp
-sudo brew link freerdp
+
+Use it like ```xfreerdp ...```
 
 h3. Compiling from sources
 
