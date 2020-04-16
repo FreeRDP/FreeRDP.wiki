@@ -16,8 +16,8 @@ h2. Linux Specifics
 h3. Build a Flatpak
 
 * Install <pre><code>flatpak</code></pre> and configure "flathub.org":https://flatpak.org/setup/
-** Install <pre><code>flatpak install flathub org.freedesktop.Platform//18.08</code></pre>
-** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//18.08</code></pre>
+** Install <pre><code>flatpak install flathub org.freedesktop.Platform//19.08</code></pre>
+** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//19.08</code></pre>
 * Run <pre><code>flatpak-builder <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
 * You're done!
 
