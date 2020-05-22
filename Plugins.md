@@ -9,6 +9,7 @@ Command line syntax has massively changed, which also affects plugins. This page
 * rdpdr - Device Redirection Virtual Channel Extension
 * rdpsnd - Audio Output Virtual Channel Extension
 * tsmf - Video Redirection Virtual Channel Extension
+* rail - Remote Programs Virtual Channel Extension
 
 # Plugins usage
 
@@ -69,3 +70,5 @@ That tsmf can be used rdpsnd needs to be enabled (eg --plugin rdpsnd --data alsa
 ## rail (RemoteApp mode)
 
 * `--app --plugin rail --data "<exe_or_file>:<working_dir>:<arguments>" --` - Start RDP in RemoteApp mode, to launch only one application in seamless mode
+
+## drdynvc
