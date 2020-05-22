@@ -1,6 +1,6 @@
 h1. Jailbreak
 
-The website of the tool is now down. Use mimikatz instead.
+*The website of the tool is now down. Use mimikatz instead.*
 
 "Jailbreak":http://www.isecpartners.com/application-security-tools/jailbreak.html is a tool for exporting certificates with their private keys, even if the private key was marked as non-exportable in the first place. Since auto-generated self-signed certificates usually have their private key marked as non-exportable, Jailbreak can become very handy.
 
