@@ -24,7 +24,7 @@ h4. Dependencies
 
 h4. Compilation
 
-* Run <pre><code>flatpak-builder <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
+* Run <pre><code>flatpak-builder --repo=repo <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
 * For a easy to install package run <pre><code>flatpak build-bundle repo com.freerdp.FreeRDP.flatpak com.freerdp.FreeRDP --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo</code></pre>
 
 
