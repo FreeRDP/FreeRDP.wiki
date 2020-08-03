@@ -15,11 +15,21 @@ h2. Linux Specifics
 
 h3. Build a Flatpak
 
+h4. Dependencies
+
 * Install <pre><code>flatpak</code></pre> and configure "flathub.org":https://flatpak.org/setup/
 ** Install <pre><code>flatpak install flathub org.freedesktop.Platform//19.08</code></pre>
+** Install <pre><code>flatpak install flathub org.freedesktop.Platform.ffmpeg-full//19.08</code></pre>
 ** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//19.08</code></pre>
+
+h4. Compilation
+
 * Run <pre><code>flatpak-builder <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
-* You're done!
+* For a easy to install package run <pre><code>flatpak build-bundle repo com.freerdp.FreeRDP.flatpak com.freerdp.FreeRDP --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo</code></pre>
+
+
+h4. Installation
+* <pre><code>flatpak install com.freerdp.FreeRDP.flatpak</code></pre> for bundle
 
 h3. Traditional packages (`deb` and `rpm`)
 
