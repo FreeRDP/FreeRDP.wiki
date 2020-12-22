@@ -70,7 +70,7 @@ Syntax: /flag enables flag, +toggle or -toggle enables or disables toggle. /togg
 *    /frame-ack:&lt;number&gt;  	Frame acknowledgement
 *    /nsc                 	NSCodec
 *    /jpeg                	JPEG codec
-*    /jpeg-quality:&lt;percentage&gt;	JPEG quality
+*    /jpeg-quality:&lt;percentage&gt;	JPEG quality (1-100, 1 is lowest quality)
 *    -nego (default:on)   	protocol security negotiation
 *    /sec:&lt;rdp|tls|nla|ext&gt;	force specific protocol security
 *    -sec-rdp (default:on)	rdp protocol security
