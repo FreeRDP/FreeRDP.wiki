@@ -1,6 +1,7 @@
 h4. Table of Contents
 # "Compilation":#compilation
 ## "Linux":#linux-specifics
+## "Android":#android-specifics
 ## "macOS":#macos-specifics
 ## "Windows":#compiling-for-visual-studio-or-windows-sdk
 
@@ -131,6 +132,22 @@ h4. Uninstall:
 To uninstall by deleting all created files run:
 
 @sudo xargs rm < install_manifest.txt@
+
+h2. Android specifics
+
+1. Builds have been tested on linux hosts, so your mileage on MacOS and Windows may vary (please add additional instructions here if you are using such a build host)
+1. Andrdoi SDK and NDK need to be installed
+1. A build with `OpenH264` additionally requires the (ancient) `15c` NDK until we can switch to newer OpenH264 builds (see https://github.com/cisco/openh264/pull/3319 )
+
+To build first simply run:
+```
+./scripts/android-build-freerdp.sh \
+  --ndk <path_to_ndk> \
+  --sdk <path_to_sdk> \
+  --openh264-ndk <path_to_ndk_15c> \
+  --conf android-build-release.conf
+```
+for the native dependency build and then open the project in AndroidStudio / run `./gradlew` just like with any other android project.
 
 h2. macOS Specifics
 
