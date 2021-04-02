@@ -1,3 +1,9 @@
+## Azure / Office 365 Credentials
+
+Use `/u:.\\AzureAD\\user@org.com`
+
+See https://github.com/FreeRDP/FreeRDP/issues/5972
+
 ## FreeRDP shipped with my distribution is rather old - is there a recent version?
 The FreeRDP team provides nightly builds for some distributions have a look to [Pre-Builds](/FreeRDP/FreeRDP/wiki/PreBuilds).
 
