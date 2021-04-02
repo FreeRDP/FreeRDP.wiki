@@ -136,8 +136,8 @@ To uninstall by deleting all created files run:
 h2. Android specifics
 
 1. Builds have been tested on linux hosts, so your mileage on MacOS and Windows may vary (please add additional instructions here if you are using such a build host)
-2. Andrdoi SDK and NDK need to be installed
-3. A build with `OpenH264` additionally requires the (ancient) `15c` NDK until we can switch to newer OpenH264 builds (see https://github.com/cisco/openh264/pull/3319 )
+2. Android SDK and NDK need to be installed
+3. A build with `OpenH264` additionally requires the (ancient) `15c` NDK until we can switch to newer OpenH264 builds (see "https://github.com/cisco/openh264/pull/3319":https://github.com/cisco/openh264/pull/3319 )
 
 To build first simply run:
 ```
