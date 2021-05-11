@@ -1,4 +1,4 @@
-==Prerequisites==
+# Prerequisites
 
 * MS Visual C++ Express >= 2010 http://www.microsoft.com/visualstudio/en-us/products/2010-editions/express
 * MS SDK http://www.microsoft.com/en-us/download/details.aspx?id=8279
@@ -8,14 +8,15 @@
 * git http://code.google.com/p/tortoisegit/
 * Windows Vista or newer. It does neither build nor run on XP.
 
-==Obtaining the source==
+# Obtaining the source
 <pre>git clone git://github.com/FreeRDP/FreeRDP.git</pre>
 
-==Preparing the build==
+# Preparing the build
 From the Visual Studio Command Prompt (or run `vcvarsall.bat` in a `cmd`), go to the directory where you pulled the sources and type
 <pre>cmake -G<your generator> -DCHANNEL_URBDRC=OFF -H<source directory> -B<build directory></pre>
 For generators see https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html
 Some suggestions:
+
 1. `Ninja` (requires https://ninja-build.org/) small and fast build tool if you only require building/use something other than visual studio to edit sources like QtCreator
 1. `Visual Studio <version>`: Generates Visual Studio Soltions that can be opened with the (corresponding) version of Visual Studio
 
