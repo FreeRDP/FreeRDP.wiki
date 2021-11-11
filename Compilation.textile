@@ -76,27 +76,27 @@ h4. Generating makefiles using cmake:
 
 FreeRDP uses cmake to create the Makefiles necessary to build the project. The following cmake command turns on some common options (including USB redirect, various audio codecs, and sound subsystems)
 
-@cmake -GNinja -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON  -DWITH_FAAC=ON -DWITH_FAAD2=ON -DWITH_GSM=ON .@
+@cmake -GNinja -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON  -DWITH_FAAC=ON -DWITH_FAAD2=ON -DWITH_GSM=ON <your build directory>@
 
 Review the output of your cmake command *carefully*: if you're hoping to use a feature of FreeRDP, cmake must have that feature turned on (typically with a -DWITH_XXX=ON), and it also must find all the necessary files for that feature to be built. This will often include extra -dev or -devel packages which provide specific header files for the compilers used.
-At this point, you can use @ccmake .@ to reviews the build options selected and change them to your liking.
+At this point, you can use @ccmake <your build directory>@ to reviews the build options selected and change them to your liking.
 
 h3. Build:
 
-@cmake --build .@ will compile the project for you 
+@cmake --build <your build directory>@ will compile the project for you 
 
 If you are using Eclipse, you can also generate Eclipse project files:
 
-@cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DWITH_SSE2=ON .@
+@cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DWITH_SSE2=ON <your build directory>@
 
 See "Build Options":https://github.com/FreeRDP/FreeRDP/wiki/Build-Options for a list of options.
 
 
 h3. Install:
 
-@cmake --build . --target install@ will install FreeRDP on your system
+@cmake --build <your build directory> --target install@ will install FreeRDP on your system
 
-with @cmake --build . --target package@ you can create tarballs for deployment.
+with @cmake --build <your build directory> --target package@ you can create tarballs for deployment.
 
 You should now have xfreerdp installed in /usr/local/bin:
 
