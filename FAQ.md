@@ -1,6 +1,6 @@
 ## Azure / Office 365 Credentials
 
-Use `/u:.\\AzureAD\\user@org.com`
+Use `/u:.\\AzureAD\\user@org.com` or '/u:.\\AzureAD\user@org.com' (captioned by the '')
 
 See https://github.com/FreeRDP/FreeRDP/issues/5972
 
