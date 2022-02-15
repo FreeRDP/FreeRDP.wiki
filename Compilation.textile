@@ -1,28 +1,33 @@
 h4. Table of Contents
-# What is required for which feature
-
-## Server and Client applications
-* OpenSSL or MbedTLS for encryption/decryption
-
-# Client
-* `libusb` for raw USB redirection
-* Sound (microphone and playback) requires a encoder/decoder for various formats. That can be:
-  * `FFMPEG` does all encoding/decoding
-  * Use `gsm`, `faad2`, `faac` for `GSM` and `AAC` support
-  * Use `soxr`for sound resampling 
-* Video decoders (For GFX H264 and `/video` redirection support):
-  * `H264` can be supported though
-    * `OpenH264` (working only with `1.8.0` until https://github.com/cisco/openh264/issues/3476 is resolved)
-    * `FFMPEG`
-* Image scalers (for `smart-sizing` and some HighDPI features of RDP)
-  * `swscale`
-  * `cairo`
-
+# "Dependencies":#dependencies
 # "Compilation":#compilation
 ## "Linux":#linux-specifics
 ## "Android":#android-specifics
 ## "macOS":#macos-specifics
 ## "Windows":#compiling-for-visual-studio-or-windows-sdk
+
+h1. Dependencies
+
+h2. Server and Client applications
+
+* OpenSSL or MbedTLS for encryption/decryption
+
+h2. Client
+
+* `libusb` for raw USB redirection
+* Sound (microphone and playback) requires a encoder/decoder for various formats. That can be:
+    ** `FFMPEG` does all encoding/decoding
+    ** Use `gsm`, `faad2`, `faac` for `GSM` and `AAC` support
+    ** Use `soxr`for sound resampling 
+* Video decoders (For GFX H264 and `/video` redirection support):
+    ** `H264` can be supported though
+        *** `OpenH264` (working only with `1.8.0` until https://github.com/cisco/openh264/issues/3476 is resolved)
+        *** `FFMPEG`
+* Image scalers (for `smart-sizing` and some HighDPI features of RDP)
+    ** `swscale`
+    ** `cairo`
+* Old (Windows 7) style media redirection (deactivated by default) also requires:
+    ** GStreamer (0.1 or 1.0)
 
 h1. Compilation 
 
