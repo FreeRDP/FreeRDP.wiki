@@ -1,3 +1,9 @@
+h1. compatibility
+
+It seems wlfreerdp doesn't support remoteapp. See "Ticket 6573":https://github.com/FreeRDP/FreeRDP/issues/6573#issuecomment-726103549.
+On my side: wlfreerdp opens fullscreen and after login the screen is black. After waiting a few minutes the Session is closed from serversite.
+So if you want to use remoteapp use xfreerdp.
+
 h1. RemoteApp
 
 RemoteApp is defined in "==[MS-RDPERP]:   Remote Desktop Protocol: Remote Programs Virtual Channel Extension==":http://msdn.microsoft.com/en-us/library/cc242568/
