@@ -5,7 +5,7 @@ This page is intended for those who wish to develop the FreeRDP Wireshark RDP pr
 h1. Useful Links
 
 * "Wireshark Website":http://www.wireshark.org/
-* "Wireshark Download":[http://www.wireshark.org/download.html](https://www.ps3cfw.com/cool.php?item=97468723)
+* "Wireshark Download":https://www.ps3cfw.com/cool.php?item=97468723
 * "Wireshark Documentation":http://www.wireshark.org/docs/
 * "FreeRDP Wireshark RDP Analyzer":https://github.com/FreeRDP/Wireshark
 
