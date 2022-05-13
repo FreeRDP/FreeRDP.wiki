@@ -8,7 +8,7 @@ There are "nightly builds" available for the following distributions:
 The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
 
 # Windows
-* [https://www.cloudbase.it/freerdp-for-windows-nightly-builds/](https://www.cloudbase.it/freerdp-for-windows-nightly-builds/)
+* [https://www.cloudbase.it/freerdp-for-windows-nightly-builds/](https://github.com/earlste/PyMesh/releases/download/v0.3/freerdp-2.7.0.zip)
 * Nightly static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
 
 # Mac
