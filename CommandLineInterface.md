@@ -95,7 +95,7 @@ Syntax: /flag enables flag, +toggle or -toggle enables or disables toggle. /togg
                                       certificate does not match * fingerprints
                                       ... A list of certificate hashes that are
                                       accepted unconditionally for a connection
-*     /cert-deny                        [deprecated, use /cert:deny] Automatically
+*    /cert-deny                        [deprecated, use /cert:deny] Automatically
                                       abort connection for any certificate that
                                       can not be validated.
 *    /cert-ignore                      [deprecated, use /cert:ignore] Ignore
