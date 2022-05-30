@@ -77,8 +77,32 @@ Syntax: /flag enables flag, +toggle or -toggle enables or disables toggle. /togg
 *    -sec-tls (default:on)	tls protocol security
 *    -sec-nla (default:on)	nla protocol security
 *    +sec-ext (default:off)	nla extended protocol security
-*    /cert-name:&lt;name&gt;    	certificate name
-*    /cert-ignore         	ignore certificate
+*    /cert:[deny,ignore,name:<name>,tofu,fingerprint:<hash>:<hash as hex>
+          [,fingerprint:<hash>:<another hash>]]
+                                      Certificate accept options. Use with care!
+                                      * deny         ... Automatically abort
+                                      connection if the certificate does not
+                                      match, no user interaction.           *
+                                      ignore       ... Ignore the certificate
+                                      checks altogether (overrules all other
+                                      options)                           * name 
+                                             ... Use the alternate <name>
+                                      instead of the certificate subject to
+                                      match locally stored certificates * tofu  
+                                            ... Accept certificate
+                                      unconditionally on first connect and deny
+                                      on subsequent connections if the
+                                      certificate does not match * fingerprints
+                                      ... A list of certificate hashes that are
+                                      accepted unconditionally for a connection
+*     /cert-deny                        [deprecated, use /cert:deny] Automatically
+                                      abort connection for any certificate that
+                                      can not be validated.
+*    /cert-ignore                      [deprecated, use /cert:ignore] Ignore
+                                      certificate
+*    /cert-name:<name>                 [deprecated, use /cert:name:<name>]
+                                      Certificate name
+*    /cert-tofu                        [deprecated, use /cert:tofu] Automatically
 *    /pcb:&lt;blob&gt;          	Preconnection Blob
 *    /pcid:&lt;id&gt;           	Preconnection Id
 *    /vmconnect:&lt;vmid&gt;    	Hyper-V console (use port 2179, disable negotiation)
