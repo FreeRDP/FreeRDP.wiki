@@ -1,3 +1,9 @@
+## Mouse Wheel not working with wlfreerdp under KDE/Wayland
+
+It is necessary to put the scrolling speed to 5 or higher in the KDE mouse settings. Otherwise there is a weird behaviour, that scrolling is not recognized by MS-Windows.
+
+_Originally posted by @0140454 in https://github.com/FreeRDP/FreeRDP/issues/6766#issuecomment-769016036_
+
 ## Azure / Office 365 Credentials
 
 Use `/u:.\\AzureAD\\user@org.com` or `/u:'.\\AzureAD\user@org.com'` (captioned by the '')
