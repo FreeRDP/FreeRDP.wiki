@@ -26,3 +26,4 @@
 * "Wireshark Development":wiki/Wireshark-Development
 * "Windows GDI":wiki/Windows-GDI
 * "Windows Media Center":wiki/Windows-Media-Center
+* "Migrate your code to FreeRDP3":/FreeRDP/FreeRDP/wiki/FreeRDP3-migration-notes
