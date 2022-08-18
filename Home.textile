@@ -1,6 +1,6 @@
 **Welcome to the FreeRDP wiki!**
 
-* "Howto report a Bug":wiki/BugReporting
+* "How to report a Bug":wiki/BugReporting
 * "Pre-Builds":wiki/PreBuilds
 * "Compilation":wiki/Compilation
 * "Manuals":wiki/manuals
