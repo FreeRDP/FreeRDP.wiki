@@ -60,5 +60,15 @@ Target architecture: x64
 * OS version connecting to (server side)
 2012-2019
 
+* If available the log output from a run with `/log-level:trace 2>&1 | tee log.txt` 
+Two log files are attached in the zipped file:
+1.	log_session_disconnect.txt – In this session I have initiated a connection to a RDP server. The "Smart Card Removal" services was not running (although on automatic mode) so I have started it and after a minute or so the session crashed.
+2.	log_rds_server_lock_no_sc.txt – In this sessions I have initiated a connection to RDP server. The "Smart Card" service was not running. I waited for 15 min (until the idle time out arrived) for a locked session. I had the option to re-sign with the Smart Card but I got an error that container could not be found. 
+Through another server I have start the "Smart Card" service and after a few seconds I was able to sign in the server.
+
+
+[freeRDP.zip](https://github.com/FreeRDP/FreeRDP/files/9497987/freeRDP.zip)
+
+To get the password for the zipped file, please contact me on mayerb at smartsoft dot co dot il
 
 
