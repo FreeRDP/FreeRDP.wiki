@@ -260,6 +260,7 @@ h3. Prerequisites
 * "perl":https://www.perl.org
 * "openh264":https://www.openh264.org/ (optional, but highly recommended for GFX-AVC modes)
 * "openssl":https://www.openssl.org
+* "libusb":https://github.com/libusb/libusb/releases (how-to: "configure/disable":https://github.com/FreeRDP/FreeRDP/issues/7225#issuecomment-899726682)
 * "freerdp":https://github.com/FreeRDP/FreeRDP
 
 h3. Obtaining the source
