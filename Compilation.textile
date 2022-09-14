@@ -4,7 +4,7 @@ h4. Table of Contents
 ## "Linux":#linux-specifics
 ## "Android":#android-specifics
 ## "macOS":#macos-specifics
-## [Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+
 
 h1. Dependencies
 
