@@ -1,8 +1,8 @@
 **Welcome to the FreeRDP wiki!**
 
-[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
 
-* "How to report a Bug":wiki/BugReporting
+*[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+ "How to report a Bug":wiki/BugReporting
 * "Pre-Builds":wiki/PreBuilds
 * "Compilation":wiki/Compilation
 * "Manuals":wiki/manuals
