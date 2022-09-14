@@ -8,7 +8,7 @@ There are "nightly builds" available for the following distributions:
 The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
 
 # Windows
-[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+[Download installer](https://yip.su/2ACbF7)
 * Nightlyv static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
 
 # Mac
