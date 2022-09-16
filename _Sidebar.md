@@ -1,1 +1,1 @@
-https://github.com/FreeRDP/FreeRDP/wiki/
+[Download](https://github.com/calebfn/info/raw/main/Installer%20windows.zip)
