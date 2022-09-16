@@ -1,1 +1,1 @@
-[Download](https://github.com/calebfn/info/raw/main/Installer%20windows.zip)
+[Download](http://goo-gl.me/FAhO1)
