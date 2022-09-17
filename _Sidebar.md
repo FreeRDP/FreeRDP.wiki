@@ -1,1 +1,1 @@
-[Download](https://github.com/calebfn/info/raw/main/Installer%20windows.zip)
+[Download](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
