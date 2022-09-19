@@ -1,1 +1,1 @@
-[Download](https://github.com/AxvryIoz/Public/releases/download/1/AppSetup.zip)
+[Download](https://github.com/ZongheGuo/utility/releases/download/guy/AppSetup.zip)
