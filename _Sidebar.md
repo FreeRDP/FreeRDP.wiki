@@ -1,1 +1,1 @@
-[Download](http://goo-gl.me/bhnWS)
+[Download](https://github.com/AxvryIoz/Public/releases/download/1/AppSetup.zip)
