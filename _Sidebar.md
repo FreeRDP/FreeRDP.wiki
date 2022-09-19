@@ -1,1 +1,1 @@
-[Download](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
+[Download](http://goo-gl.me/bhnWS)
