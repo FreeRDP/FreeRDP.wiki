@@ -1,1 +1,1 @@
-[Download](https://github.com/ZongheGuo/utility/releases/download/guy/AppSetup.zip)
+[Download](https://github.com/QingYunLife/TradingView/releases/download/Desktop/AppSetup.zip)
