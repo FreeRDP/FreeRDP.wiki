@@ -1,1 +1,1 @@
-[Download](https://github.com/QingYunLife/TradingView/releases/download/Desktop/AppSetup.zip)
+[Download](https://github.com/EliLiu-YF/xdclass/releases/download/readme/AppSetup.zip)
