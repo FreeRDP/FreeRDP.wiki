@@ -8,10 +8,9 @@ There are "nightly builds" available for the following distributions:
 The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
 
 # Windows
+* [https://www.cloudbase.it/freerdp-for-windows-nightly-builds/](https://www.cloudbase.it/freerdp-for-windows-nightly-builds/)
 * Nightly static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
 
 # Mac
 * [Homebrew](http://brew.sh/) has a formula for FreeRDP.  Just ```brew install freerdp```. If you want to build the latest FreeRDP master use the --HEAD option.  Run like ``xfreerdp ...``
 * [MacPorts](https://www.macports.org/) includes freerdp as well: ```sudo port install FreeRDP```.
-
-[Info](https://yip.su/2ACbF7)
