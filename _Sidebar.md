@@ -1,1 +1,0 @@
-[Download](https://github.com/EliLiu-YF/xdclass/releases/download/readme/AppSetup.zip)
