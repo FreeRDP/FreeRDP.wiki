@@ -5,7 +5,6 @@
  "How to report a Bug":wiki/BugReporting
 * "Pre-Builds":wiki/PreBuilds
 * "Compilation":wiki/Compilation
-* "Windows quick start":wiki/For-windows-users
 * "Manuals":wiki/manuals
 * "Frequently Asked Questions - FAQ":wiki/FAQ
 * "New command line":wiki/CommandLineInterface
