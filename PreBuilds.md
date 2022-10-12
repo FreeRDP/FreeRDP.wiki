@@ -5,6 +5,13 @@ There are "nightly builds" available for the following distributions:
 * Fedora: https://ci.freerdp.com/job/freerdp-nightly-rpm-mock/
 * OpenSUSE: https://ci.freerdp.com/job/freerdp-nightly-rpm-build/
 
+There is also a flatpak for the stable build available from flathub.org:
+
+1. `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+2. `flatpak install com.freerdp.FreeRDP`
+
+for more details see [https://flatpak.org/setup/](https://flatpak.org/setup/)
+
 The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
 
 # Windows
