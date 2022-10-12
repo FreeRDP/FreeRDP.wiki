@@ -1,9 +1,16 @@
 # Linux
+
+## Nightly
+
 There are "nightly builds" available for the following distributions:
 * Ubuntu: https://ci.freerdp.com/job/freerdp-nightly-binaries/
 * Debian: https://ci.freerdp.com/job/freerdp-nightly-binaries/
 * Fedora: https://ci.freerdp.com/job/freerdp-nightly-rpm-mock/
 * OpenSUSE: https://ci.freerdp.com/job/freerdp-nightly-rpm-build/
+
+The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
+
+## Stable
 
 There is also a flatpak for the stable build available from flathub.org:
 
@@ -12,7 +19,6 @@ There is also a flatpak for the stable build available from flathub.org:
 
 for more details see [https://flatpak.org/setup/](https://flatpak.org/setup/)
 
-The nightly builds are installed into /opt/freerdp-nightly and can be installed in parallel with the distributions regular freerdp package.
 
 # Windows
 * [https://cloudbase.it/freerdp-for-windows-nightly-builds/](https://cloudbase.it/freerdp-for-windows-nightly-builds/)
