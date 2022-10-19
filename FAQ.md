@@ -1,3 +1,8 @@
+## OpenSSL configuration and Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
+
+Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
+* On Fedora change `DEFAULT` to `LEGACY` in `/etc/crypto-policies/config` and run `sudo update-crypto-policies`
+
 ## Mouse Wheel not working with wlfreerdp under KDE/Wayland
 
 It is necessary to put the scrolling speed to 5 or higher in the KDE mouse settings. Otherwise there is a weird behaviour, that scrolling is not recognized by MS-Windows.
