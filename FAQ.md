@@ -1,10 +1,8 @@
-## OpenSSL configuration and Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
+## Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
 
 Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
 
-You need to enable `OpenSSL` `legacy` provider support.
-
-* On Fedora change `DEFAULT` to `LEGACY` in `/etc/crypto-policies/config` and run `sudo update-crypto-policies`
+* Try adding `/tls-seclevel:1` to enable `OpenSSL` legacy and a security level low enough for the connection to work
 
 ## Mouse Wheel not working with wlfreerdp under KDE/Wayland
 
