@@ -2,7 +2,7 @@
 
 Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
 
-* Try adding `/tls-seclevel:1` to enable `OpenSSL` legacy and a security level low enough for the connection to work
+* Try adding `/tls-seclevel:1` ( or `/tls-seclevel:0` depending on distribution) to enable `OpenSSL` legacy and a security level low enough for the connection to work
 
 ## Mouse Wheel not working with wlfreerdp under KDE/Wayland
 
