@@ -46,6 +46,7 @@ h3. Legacy issues (@md4@, @md5@)
 Ensure, that
 1. @md4@ and @md5@ are supported by your @SSL@ library
   * Also ensure you have the correct runtime configuration that allows these hashes
+
 1. Compile in @md4@ or @md5@ with @WITH_INTERNAL_MD4@ or @WITH_INTERNAL_MD5@
 
 h1. Compilation 
