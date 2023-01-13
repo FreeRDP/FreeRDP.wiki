@@ -4,6 +4,7 @@ h4. Table of Contents
 ## "Linux":#linux-specifics
 ## "Android":#android-specifics
 ## "macOS":#macos-specifics
+## "windows":#Compiling-for-Visual-Studio-or-Windows-SDK
 
 
 h1. Dependencies
