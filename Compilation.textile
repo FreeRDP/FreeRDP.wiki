@@ -197,7 +197,7 @@ for the native dependency build and then open the project in AndroidStudio / run
 
 h2. macOS Specifics
 
-h3. Using a package manager
+h3. Using a package manager (xfreerdp)
 
 If you're using MacPorts then just install FreeRDP port:
 
@@ -209,16 +209,20 @@ FreeRDP is now available as a homebrew recipe.
 
 Use it like ```xfreerdp ...```
 
-h3. Compiling from sources
+h3. Compiling from sources (native client)
 
-You'll need cmake in order to build from source.
+1. You'll need cmake in order to build from source.
+2. You need OpenSSL (with development headers)
+3. You need FFMPEG (swscale, H264, AAC)
+4. You need cjson (for AzureAD PAA authentication)
+
 Install it if you don't have it already, then to make a universal binary build, use:
 
-@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64" . && make@
+@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64 -B<builddir> -S<sourcedir>" . && cmake --build <builddir> @
 
 To make a 64-bit only binary:
 
-@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=x86_64" . && make@
+@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=x86_64 -B<builddir> -S<sourcedir>" . && cmake --build <builddir> @
 
 h3. OpenSSL in MacOS
 
@@ -236,28 +240,6 @@ try to setup OpenSSL environment variables while configuring build. For example,
 bc. export PKG_CONFIG_PATH=$(brew --prefix)/opt/openssl/lib/pkgconfig
 cmake .
 cmake --build .
-
-h3. If you are interested in trying out multimedia redirection on a Mac, use the following steps:
-
-Install ffmpeg, using MacPorts:
-
-bc. sudo port install ffmpeg-devel
-
-or compiling it from sources by following instructions at http://www.martinlos.com/?p=41 - tested on Mountain Lion.
-
-If attempting to compile for media redirection on Mac, and enabling ffmpeg using cmake, make sure ffmpeg configure is run with --arch=x86_64.  For example, the following is a working configuration step before running make for ffmpeg:
-
-bc. ./configure --enable-runtime-cpudetect --enable-libxvid --arch=x86_64 --disable-stripping --enable-gpl \
-  --enable-nonfree --cc=clang --extra-cflags="-I/sw64/include -m64" --extra-ldflags=-m64 --enable-libmp3lame \
-  --enable-libfaac --enable-shared --enable-static
-
-Use the following steps for compiling and installing Pulseaudio:
-
-bc. sudo port install json-c gettext intltool speex libsndfile
-sudo ./configure --with-udev-rules-dir=/usr/local/lib/udev/rules.d \
-  --with-mac-sysroot=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk \
-  --with-mac-version-min=10.8
-sudo make install
 
 h2. Compiling for Visual Studio or Windows SDK
 
