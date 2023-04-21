@@ -13,7 +13,7 @@ This page collects migration notes to port your code from FreeRDP 2 to FreeRDP 3
 
 `xPos` has been renamed to `hotSpotX` and `yPos` has been renamed to `hotSpotY`;
 
-## Keyboard Input
+# Keyboard Input
 
 `KEYCODE_TYPE_EVDEV` has been renamed to `KEYCODE_TYPE_XKB`, as it previously actually handled `XKB` keycodes, instead of `evdev` keycodes.
 
