@@ -218,11 +218,11 @@ h3. Compiling from sources (native client)
 
 Install it if you don't have it already, then to make a universal binary build, use:
 
-@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64 -B<builddir> -S<sourcedir>" . && cmake --build <builddir> @
+`cmake -DCMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64 -DCMAKE_INSTALL_PREFIX=<installdir> -B<builddir> -S<sourcedir> && cmake --build <builddir> && cmake --install <builddir>`
 
 To make a 64-bit only binary:
 
-@cmake -D "CMAKE_OSX_ARCHITECTURES:STRING=x86_64 -B<builddir> -S<sourcedir>" . && cmake --build <builddir> @
+`cmake -DCMAKE_OSX_ARCHITECTURES:STRING=x86_64 -DCMAKE_INSTALL_PREFIX=<installdir> -B<builddir> -S<sourcedir> && cmake --build <builddir> && cmake --install <builddir>`
 
 h3. OpenSSL in MacOS
 
