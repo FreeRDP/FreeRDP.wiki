@@ -41,7 +41,7 @@ h2. Client
     ** OPENSLES (sound)
     ** PCSC (smartcard)
     ** cJSON (AVD/AAD auth)
-    ** libsdl2-tty and libsdl2 (SDL client)
+    ** libsdl2-ttf and libsdl2 (SDL client)
 
 h3. Legacy issues (@md4@, @md5@)
 
