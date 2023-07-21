@@ -12,9 +12,30 @@ _Originally posted by @0140454 in https://github.com/FreeRDP/FreeRDP/issues/6766
 
 ## Azure / Office 365 Credentials
 
-Use `/u:.\\AzureAD\\user@org.com` or `/u:'.\\AzureAD\user@org.com'` (captioned by the '')
+Use `/u:.\\AzureAD\\user@org.com` or `/u:'.\AzureAD\user@org.com'` (captioned by the '')
 
 See https://github.com/FreeRDP/FreeRDP/issues/5972
+
+## Connect to Azure Virtual Desktop (AVD)
+
+You will need at least FreeRDP 3.0-beta or a upstream developement build
+
+First you need to get the rdpw file from the webportal.
+
+Log into https://client.wvd.microsoft.com/arm/webclient/v2/index.html
+
+Set the resource launch method to "Download the rdp file"
+![screenshot](https://user-images.githubusercontent.com/16671433/253764177-911f3877-e46f-47af-bbe9-ed19146c0a90.png)
+
+Then you can launch the session by calling
+
+`freerdp <path to rdpw.rdpw> /gateway:type:arm /u:<username>`
+
+or
+
+`freerdp <path to rdpw.rdpw> /gateway:type:arm /sec:aad`
+
+The username is usually the same format as the Office 365 Credentials above. Sometimes only /sec:aad works
 
 ## FreeRDP shipped with my distribution is rather old - is there a recent version?
 The FreeRDP team provides nightly builds for some distributions have a look to [Pre-Builds](/FreeRDP/FreeRDP/wiki/PreBuilds).
