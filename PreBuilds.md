@@ -17,6 +17,11 @@ There is also a flatpak for the stable build available from flathub.org:
 1. `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
 2. `flatpak install com.freerdp.FreeRDP`
 
+for those who are interested in testing out the latest and greatest there is a beta channel too:
+
+1. `flatpak remote-add --if-not-exists flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo`
+2. `flatpak install com.freerdp.FreeRDP`
+
 for more details see [https://flatpak.org/setup/](https://flatpak.org/setup/)
 
 
