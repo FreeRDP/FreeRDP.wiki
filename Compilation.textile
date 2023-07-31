@@ -5,7 +5,7 @@ h4. Table of Contents
 ## "Android":#android-specifics
 ## "macOS":#macos-specifics
 ## "windows":#Compiling-for-Visual-Studio-or-Windows-SDK
-
+## "mingw":#Compiling-for-MINGW
 
 h1. Dependencies
 
