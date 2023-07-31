@@ -7,6 +7,10 @@ h4. Table of Contents
 ## "windows":#Compiling-for-Visual-Studio-or-Windows-SDK
 ## "mingw":#Compiling-for-MINGW
 
+h1. Options
+
+# `WITH_WINPR_VERBOSE_ASSERT` compiles code with `assert` (even in `Release` mode). Defaults to `ON`, set to `OFF` for (tested) builds
+
 h1. Dependencies
 
 h2. Server and Client applications
