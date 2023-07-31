@@ -295,3 +295,10 @@ cmake --build <path to build dir> --target install</code></pre>
 
 * "Windows with Visual C 2010":/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010
 * "Windows Visual C 2012":/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
+
+h2. Compiling for MINGW
+
+1. Install dependencies and compilers for mingw 
+2. Create a toolchain file for `CMake` to pick up libraries/compilers https://cmake.org/cmake/help/book/mastering-cmake/chapter/Cross%20Compiling%20With%20CMake.html (fedora has `mingw64-cmake` doing that for you)
+3. `cmake -GNinja -B<builddir> -S<sourcedir> -DCMAKE_TOOLCHAIN_FILE=<toolchain.cmake> -DCMAKE_INSTALL_PREFIX=<install prefix>`
+3. `cmake --build <builddir> --target install`
