@@ -1,4 +1,4 @@
-h4. Table of Contents
+###. Table of Contents
 # "Dependencies":#dependencies
 # "Compilation":#compilation
 ## "Linux":#linux-specifics
@@ -7,17 +7,17 @@ h4. Table of Contents
 ## "windows":#Compiling-for-Visual-Studio-or-Windows-SDK
 ## "mingw":#Compiling-for-MINGW
 
-h1. Options
+# Options
 
 # `WITH_WINPR_VERBOSE_ASSERT` compiles code with `assert` (even in `Release` mode). Defaults to `ON`, set to `OFF` for (tested) builds
 
-h1. Dependencies
+# Dependencies
 
-h2. Server and Client applications
+## Server and Client applications
 
 * OpenSSL or MbedTLS for encryption/decryption
 
-h2. Client
+## Client
 
 * `libusb` for raw USB redirection
 * Sound (microphone and playback) requires a encoder/decoder for various formats. That can be:
@@ -47,7 +47,7 @@ h2. Client
     ** cJSON (AVD/AAD auth)
     ** libsdl2-ttf and libsdl2 (SDL client)
 
-h3. Legacy issues (@md4@, @md5@)
+#### Legacy issues (@md4@, @md5@)
 
 @RDP@ uses a couple of legacy algorithms deep within the protocol which might lead to problems at runtime.
 Ensure, that
@@ -56,135 +56,150 @@ Ensure, that
 
 1. Compile in @md4@ or @md5@ with @WITH_INTERNAL_MD4@ or @WITH_INTERNAL_MD5@
 
-h1. Compilation 
+# Compilation 
 
 First, you'll need to get the sources. Everything below assumes you'll have checked out the FreeRDP sources and you're now in the source dir:
 
-bc. git clone https://github.com/FreeRDP/FreeRDP.git
+```
+git clone https://github.com/FreeRDP/FreeRDP.git
 cd FreeRDP
+```
 
-h2. Linux Specifics
+## Linux Specifics
 
-h3. Build a Flatpak
+### Build a Flatpak
 
-h4. Dependencies
+#### Dependencies
 
 * Install <pre><code>flatpak</code></pre> and configure "flathub.org":https://flatpak.org/setup/
 ** Install <pre><code>flatpak install flathub org.freedesktop.Platform//19.08</code></pre>
 ** Install <pre><code>flatpak install flathub org.freedesktop.Platform.ffmpeg-full//19.08</code></pre>
 ** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//19.08</code></pre>
 
-h4. Compilation
+#### Compilation
 
 * Run <pre><code>flatpak-builder --repo=repo <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
 * For a easy to install package run <pre><code>flatpak build-bundle repo com.freerdp.FreeRDP.flatpak com.freerdp.FreeRDP --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo</code></pre>
 
 
-h4. Installation
-* <pre><code>flatpak install com.freerdp.FreeRDP.flatpak</code></pre> for bundle
+#### Installation
+* `flatpak install com.freerdp.FreeRDP.flatpak` for bundle
 
-h3. Traditional packages (`deb` and `rpm`)
+### Traditional packages (`deb` and `rpm`)
 
-h4. Nightly build for debian based systems
+#### Nightly build for debian based systems
 
-@sudo apt build-dep freerdp-x11@ or @sudo apt build-dep freerdp2-x11@
+`sudo apt build-dep freerdp-x11` or `sudo apt build-dep freerdp2-x11`
 
-@ln -s packaging/deb/freerdp-nightly debian@
-@dpkg-buildpackage@
+`ln -s packaging/deb/freerdp-nightly debian`
+`dpkg-buildpackage`
 
-h4. Install the suggested base dependencies:
+#### Install the suggested base dependencies:
 
 _debian based_
 
-bc. sudo apt-get install ninja-build build-essential git-core debhelper cdbs dpkg-dev autotools-dev cmake pkg-config xmlto libssl-dev docbook-xsl xsltproc libxkbfile-dev libx11-dev libwayland-dev libxrandr-dev libxi-dev libxrender-dev libxext-dev libxinerama-dev libxfixes-dev libxcursor-dev libxv-dev libxdamage-dev libxtst-dev libcups2-dev libpcsclite-dev libasound2-dev libpulse-dev libjpeg-dev libgsm1-dev libusb-1.0-0-dev libudev-dev libdbus-glib-1-dev uuid-dev libxml2-dev libgstreamer1.0-dev libgstreamer0.10-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base0.10-dev libfaad-dev libfaac-dev libsdl2-dev libsdl2-tty-dev libcjson-dev libpkcs11-helper1-dev
+```
+sudo apt-get install ninja-build build-essential git-core debhelper cdbs dpkg-dev autotools-dev cmake pkg-config xmlto libssl-dev docbook-xsl xsltproc libxkbfile-dev libx11-dev libwayland-dev libxrandr-dev libxi-dev libxrender-dev libxext-dev libxinerama-dev libxfixes-dev libxcursor-dev libxv-dev libxdamage-dev libxtst-dev libcups2-dev libpcsclite-dev libasound2-dev libpulse-dev libjpeg-dev libgsm1-dev libusb-1.0-0-dev libudev-dev libdbus-glib-1-dev uuid-dev libxml2-dev libgstreamer1.0-dev libgstreamer0.10-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base0.10-dev libfaad-dev libfaac-dev libsdl2-dev libsdl2-tty-dev libcjson-dev libpkcs11-helper1-dev
+```
 
-Building 1.0.1 or master requires:
+Building 2.10.0 or `master` requires:
 
-@sudo apt-get install libavutil-dev libavcodec-dev libavresample-dev@
+`sudo apt-get install libavutil-dev libavcodec-dev libavresample-dev`
 
 _rhel based_
 
-bc. sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
+```
+sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
   libXi-devel libXdamage-devel libXv-devel libxkbfile-devel alsa-lib-devel cups-devel ffmpeg-devel glib2-devel libusb-devel \
   faad2-devel pulseaudio-libs-devel gsm-devel faac-devel
+```
 
-_Fedora 28 and close relatives_
+_Fedora 38 and close relatives_
 
-bc. sudo dnf -y install ninja-build cups-devel dbus-glib-devel dbus-devel systemd-devel libuuid-devel pulseaudio-libs-devel gcc-c++ libXrandr-devel \
+```
+sudo dnf -y install ninja-build cups-devel dbus-glib-devel dbus-devel systemd-devel libuuid-devel pulseaudio-libs-devel gcc-c++ libXrandr-devel \
   faac faac-devel faad2-devel gsm-devel gcc cmake openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
   libXi-devel libXdamage-devel libXv-devel libxkbfile-devel alsa-lib-devel cups-devel ffmpeg-devel glib2-devel libusb-devel
-
+```
 
 Optionally, you can install the following dependencies:
 
 _debian based_
 
-@sudo apt-get install libcunit1-dev libdirectfb-dev xmlto doxygen libxtst-dev@
+`sudo apt-get install libcunit1-dev libdirectfb-dev xmlto doxygen libxtst-dev`
 
 where cunit is for the unit tests, directfb is for dfreerdp, xmlto is for man pages, and doxygen for API documentation.
 
-h4. Generating makefiles using cmake:
+#### Generating makefiles using cmake:
 
 FreeRDP uses cmake to create the Makefiles necessary to build the project. The following cmake command turns on some common options (including USB redirect, various audio codecs, and sound subsystems)
 
-@cmake -GNinja -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON  -DWITH_FAAC=ON -DWITH_FAAD2=ON -DWITH_GSM=ON -B<your build directory> -H<your FreeRDP source directory>@
+`cmake -GNinja -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON  -DWITH_FAAC=ON -DWITH_FAAD2=ON -DWITH_GSM=ON -B<your build directory> -H<your FreeRDP source directory>`
 
-Review the output of your cmake command *carefully*: if you're hoping to use a feature of FreeRDP, cmake must have that feature turned on (typically with a -DWITH_XXX=ON), and it also must find all the necessary files for that feature to be built. This will often include extra -dev or -devel packages which provide specific header files for the compilers used.
-At this point, you can use @ccmake <your build directory>@ to reviews the build options selected and change them to your liking.
+Review the output of your cmake command *carefully*: if you're hoping to use a feature of FreeRDP, cmake must have that feature turned on (typically with a `-DWITH_XXX=ON`), and it also must find all the necessary files for that feature to be built. This will often include extra -dev or -devel packages which provide specific header files for the compilers used.
+At this point, you can use `ccmake <your build directory>` to reviews the build options selected and change them to your liking.
 
-h3. Build:
+### Build:
 
-@cmake --build <your build directory>@ will compile the project for you 
+`cmake --build <your build directory>` will compile the project for you 
 
 If you are using Eclipse, you can also generate Eclipse project files:
 
-@cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DWITH_SSE2=ON <your build directory>@
+`cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug <your build directory>`
 
 See "Build Options":https://github.com/FreeRDP/FreeRDP/wiki/Build-Options for a list of options.
 
 
-h3. Install:
+### Install:
 
-@cmake --build <your build directory> --target install@ will install FreeRDP on your system
+`cmake --build <your build directory> --target install` will install FreeRDP on your system
 
-with @cmake --build <your build directory> --target package@ you can create tarballs for deployment.
+with `cmake --build <your build directory> --target package` you can create tarballs for deployment.
 
-You should now have xfreerdp installed in /usr/local/bin:
+You should now have `xfreerdp` installed in `/usr/local/bin`:
 
-bc. awake@envy:~$ which xfreerdp
+```
+awake@envy:~$ which xfreerdp
 /usr/local/bin/xfreerdp
+```
 
 And you should be able to review the build flags actually determined during the compilation:
 
-bc. awake@envy:~$ xfreerdp /buildconfig
+```
+awake@envy:~$ xfreerdp /buildconfig
 This is FreeRDP version 2.0.0-dev3 (4d0876fcc)
 Build configuration: BUILD_TESTING=OFF BUILTIN_CHANNELS=ON HAVE_AIO_H=1 HAVE_EXECINFO_H=1 HAVE_FCNTL_H=1 HAVE_INTTYPES_H=1 HAVE_JOURNALD_H=TRUE HAVE_MATH_C99_LONG_DOUBLE=1 HAVE_POLL_H=1 HAVE_PTHREAD_MUTEX_TIMEDLOCK=ON HAVE_PTHREAD_MUTEX_TIMEDLOCK_LIB=1 HAVE_PTHREAD_MUTEX_TIMEDLOCK_SYMBOL= HAVE_SYSLOG_H=1 HAVE_SYS_EVENTFD_H=1 HAVE_SYS_FILIO_H= HAVE_SYS_MODEM_H= HAVE_SYS_SELECT_H=1 HAVE_SYS_SOCKIO_H= HAVE_SYS_STRTIO_H= HAVE_SYS_TIMERFD_H=1 HAVE_TM_GMTOFF=1 HAVE_UNISTD_H=1 HAVE_XI_TOUCH_CLASS=1 WITH_ALSA=ON WITH_CCACHE=ON WITH_CHANNELS=ON WITH_CLIENT=ON WITH_CLIENT_AVAILABLE=1 WITH_CLIENT_CHANNELS=ON WITH_CLIENT_CHANNELS_AVAILABLE=1 WITH_CLIENT_COMMON=ON WITH_CLIENT_INTERFACE=OFF WITH_CUPS=OFF WITH_DEBUG_ALL=OFF WITH_DEBUG_CAPABILITIES=OFF WITH_DEBUG_CERTIFICATE=OFF WITH_DEBUG_CHANNELS=OFF WITH_DEBUG_CLIPRDR=OFF WITH_DEBUG_DVC=OFF WITH_DEBUG_KBD=OFF WITH_DEBUG_LICENSE=OFF WITH_DEBUG_MUTEX=OFF WITH_DEBUG_NEGO=OFF WITH_DEBUG_NLA=OFF WITH_DEBUG_NTLM=OFF WITH_DEBUG_RAIL=OFF WITH_DEBUG_RDP=OFF WITH_DEBUG_RDPDR=OFF WITH_DEBUG_RDPEI=OFF WITH_DEBUG_REDIR=OFF WITH_DEBUG_RFX=OFF WITH_DEBUG_RINGBUFFER=OFF WITH_DEBUG_SCARD=OFF WITH_DEBUG_SND=OFF WITH_DEBUG_SVC=OFF WITH_DEBUG_SYMBOLS=OFF WITH_DEBUG_THREADS=OFF WITH_DEBUG_TIMEZONE=OFF WITH_DEBUG_TRANSPORT=OFF WITH_DEBUG_TSG=OFF WITH_DEBUG_TSMF=OFF WITH_DEBUG_WND=OFF WITH_DEBUG_X11=OFF WITH_DEBUG_X11_CLIPRDR=OFF WITH_DEBUG_X11_LOCAL_MOVESIZE=OFF WITH_DEBUG_XV=OFF WITH_DIRECTFB=OFF WITH_DSP_EXPERIMENTAL=OFF WITH_DSP_FFMPEG=ON WITH_EVENTFD_READ_WRITE=1 WITH_FAAC=ON WITH_FAAD2=OFF WITH_FFMPEG=TRUE WITH_FFMPEG=TRUE WITH_GFX_H264=ON WITH_GPROF=OFF WITH_GSM=OFF WITH_GSSAPI=OFF WITH_GSTREAMER_0_10=OFF WITH_GSTREAMER_1_0=OFF WITH_ICU=OFF WITH_IPP=OFF WITH_JPEG=OFF WITH_LAME=OFF WITH_LIBRARY_VERSIONING=ON WITH_LIBSYSTEMD=ON WITH_MACAUDIO=OFF WITH_MACAUDIO=OFF WITH_MACAUDIO_AVAILABLE=0 WITH_MANPAGES=ON WITH_MBEDTLS=OFF WITH_OPENH264=OFF WITH_OPENSLES=OFF WITH_OPENSSL=ON WITH_OSS=ON WITH_PCSC=OFF WITH_PROFILER=OFF WITH_PULSE=ON WITH_SAMPLE=OFF WITH_SANITIZE_ADDRESS=OFF WITH_SANITIZE_ADDRESS_AVAILABLE=1 WITH_SANITIZE_MEMORY=OFF WITH_SANITIZE_MEMORY_AVAILABLE=1 WITH_SANITIZE_THREAD=OFF WITH_SANITIZE_THREAD_AVAILABLE=1 WITH_SERVER=OFF WITH_SERVER_INTERFACE=ON WITH_SMARTCARD_INSPECT=OFF WITH_SSE2=ON WITH_THIRD_PARTY=OFF WITH_URBDRC_CLIENT=ON WITH_VALGRIND_MEMCHECK=OFF WITH_VALGRIND_MEMCHECK_AVAILABLE=1 WITH_WAYLAND=OFF WITH_X11=ON WITH_X264=OFF WITH_XCURSOR=ON WITH_XEXT=ON WITH_XFIXES=ON WITH_XI=ON WITH_XINERAMA=ON WITH_XKBFILE=ON WITH_XRANDR=OFF WITH_XRENDER=ON WITH_XSHM=ON WITH_XV=ON WITH_ZLIB=ON
 Build type:          Debug
 CFLAGS:               -fPIC -Wall -Wno-unused-result -Wno-unused-but-set-variable -Wno-deprecated-declarations -fvisibility=hidden -Wimplicit-function-declaration -Wredundant-decls -g
 Compiler:            GNU, 8.1.1
 Target architecture: x64
+```
 
-Plugins are installed in /usr/local/lib(64)/freerdp:
+Plugins are installed in `/usr/local/lib(64)/freerdp`:
 
-bc. awake@envy:/usr/local/lib64/freerdp$ ls
+```
+awake@envy:/usr/local/lib64/freerdp$ ls
 ibaudin-client-alsa.so  libdisp-client.so   libgeometry-client.so  librdpgfx-client.so       librdpsnd-client-oss.so       libtsmf-client-ffmpeg-decoder.so  libvideo-client.so
 libaudin-client-oss.so   libdrive-client.so  libparallel-client.so  librdpsnd-client-alsa.so  libserial-client.so           libtsmf-client-oss-audio.so
 libaudin-client.so       libecho-client.so   librdpei-client.so     librdpsnd-client-fake.so  libtsmf-client-alsa-audio.so  libtsmf-client.so
+```
 
-After launching FreeRDP at least once, ~/.freerdp will be created to store known hosts:
+After launching FreeRDP at least once, `~/.freerdp` will be created to store known hosts:
 
-bc. awake@envy:~/.freerdp$ ls
+```
+awake@envy:~/.freerdp$ ls
 cacert  known_hosts
+```
 
-CA certificates can be added to ~/.freerdp/cacert for additional trusted CAs.
+CA certificates can be added to `~/.freerdp/cacert` for additional trusted CAs.
 
-h4. Uninstall:
+#### Uninstall:
 
 To uninstall by deleting all created files run:
 
-@sudo xargs rm < install_manifest.txt@
+`sudo xargs rm < install_manifest.txt`
 
-h2. Android specifics
+## Android specifics
 
 1. Builds have been tested on linux hosts, so your mileage on MacOS and Windows may vary (please add additional instructions here if you are using such a build host)
 2. Android SDK and NDK need to be installed
@@ -200,21 +215,21 @@ To build first simply run:
 ```
 for the native dependency build and then open the project in AndroidStudio / run `./gradlew` just like with any other android project.
 
-h2. macOS Specifics
+## macOS Specifics
 
-h3. Using a package manager (xfreerdp)
+### Using a package manager (xfreerdp)
 
 If you're using MacPorts then just install FreeRDP port:
 
-bc. sudo port install FreeRDP
+`sudo port install FreeRDP`
 
 FreeRDP is now available as a homebrew recipe.
 
-```brew install freerdp```
+`brew install freerdp`
 
-Use it like ```xfreerdp ...```
+Use it like `xfreerdp ...`
 
-h3. Compiling from sources (native client)
+### Compiling from sources (native client)
 
 1. You'll need cmake in order to build from source.
 2. You need OpenSSL (with development headers)
@@ -229,26 +244,30 @@ To make a 64-bit only binary:
 
 `cmake -DCMAKE_OSX_ARCHITECTURES:STRING=x86_64 -DCMAKE_INSTALL_PREFIX=<installdir> -B<builddir> -S<sourcedir> && cmake --build <builddir> && cmake --install <builddir>`
 
-h3. OpenSSL in MacOS
+### OpenSSL in MacOS
 
 If you've got CMake error about OpenSSL
 
-bc. CMake Error at /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
+```
+CMake Error at /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
   Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the
   system variable OPENSSL_ROOT_DIR (missing: OPENSSL_INCLUDE_DIR)
 Call Stack (most recent call first):
   /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
   cmake/FindOpenSSL.cmake:333 (find_package_handle_standard_args)
+```
 
 try to setup OpenSSL environment variables while configuring build. For example, using OpenSSL libraries from Homebrew:
 
-bc. export PKG_CONFIG_PATH=$(brew --prefix)/opt/openssl/lib/pkgconfig
+```
+export PKG_CONFIG_PATH=$(brew --prefix)/opt/openssl/lib/pkgconfig
 cmake .
 cmake --build .
+```
 
-h2. Compiling for Visual Studio or Windows SDK
+## Compiling for Visual Studio or Windows SDK
 
-h3. Prerequisites
+### Prerequisites
 
 * Visual Studio or Windows SDK
 * "meson":https://mesonbuild.com/ (also contains 'ninja')
@@ -260,47 +279,55 @@ h3. Prerequisites
 * "libusb":https://github.com/libusb/libusb/releases (how-to: "configure/disable":https://github.com/FreeRDP/FreeRDP/issues/7225#issuecomment-899726682)
 * "freerdp":https://github.com/FreeRDP/FreeRDP
 
-h3. Obtaining the source
+### Obtaining the source
 
 This will check out current master of dependencies. If specific 
-<pre>git clone https://github.com/cisco/openh264.git -b<branch|tag>
+```
+git clone https://github.com/cisco/openh264.git -b<branch|tag>
 git clone https://github.com/openssl/openssl.git -b<branch|tag>
-git clone https://github.com/FreeRDP/freerdp.git -b<branch|tag></pre>
+git clone https://github.com/FreeRDP/freerdp.git -b<branch|tag>
+```
 
-h3. Preparing the build
+### Preparing the build
 
-# Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
-## Ensure the correct environment is used (32 or 64 bit)
-# Add `meson`, `nasm`, `perl` and `cmake` binary directories to the path (e.g. `set PATH=c:\program files\cmake\bin;%PATH%`, ...)
+* Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
+** Ensure the correct environment is used (32 or 64 bit)
+* Add `meson`, `nasm`, `perl` and `cmake` binary directories to the path (e.g. `set PATH=c:\program files\cmake\bin;%PATH%`, ...)
 
-h3. Building
+### Building
 
-h4. OpenH264
+#### OpenH264
 
-<pre><code>meson setup <path to source> <path to build directory>
+```
+meson setup <path to source> <path to build directory>
 meson configure <path to build directory> -Dprefix=<path to install directory> -Dbuildtype=release
-ninja install</pre></code>
+ninja install
+```
 
-h4. OpenSSL
+#### OpenSSL
 
-<pre><code>cd  <path to build directory>
+```
+cd  <path to build directory>
 perl <path to source>/Configure shared --prefix=<path to install directory> VC-WIN32 (or `VC-WIN64A` for 64 bit builds)
 nmake depend
-nmake install_dev</pre></code>
+nmake install_dev
+```
 
-h4. FFMPEG
+#### FFMPEG
 
 TODO
 
-h4. FreeRDP
+#### FreeRDP
 
-<pre><code>cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release
-cmake --build <path to build dir> --target install</code></pre>
+```
+cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release
+cmake --build <path to build dir> --target install
+```
 
 * "Windows with Visual C 2010":/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010
 * "Windows Visual C 2012":/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
 
-h2. Compiling for MINGW
+## Compiling for MINGW
 
 1. Install dependencies and compilers for mingw 
 2. Create a toolchain file for `CMake` to pick up libraries/compilers https://cmake.org/cmake/help/book/mastering-cmake/chapter/Cross%20Compiling%20With%20CMake.html (fedora has `mingw64-cmake` doing that for you)
