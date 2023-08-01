@@ -425,6 +425,18 @@ cmake --build <path to build dir> --target install
 3. `cmake -GNinja -B<builddir> -S<sourcedir> -DCMAKE_TOOLCHAIN_FILE=<toolchain.cmake> -DCMAKE_INSTALL_PREFIX=<install prefix>`
 3. `cmake --build <builddir> --target install`
 
+### Toolchain file for debian
+
+```
+SET(CMAKE_SYSTEM_NAME Windows)
+
+SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
+SET(CMAKE_CXX_COMPILER /usr/bin/x86_64-w64-mingw32-g++)
+SET(CMAKE_RC_COMPILER_INIT /usr/bin/i686-w64-mingw32-windres)
+
+SET(CMAKE_SYSROOT /usr/x86_64-w64-mingw32)
+```
+
 ### Detailed instructions for building dependencies
 
 TODO
