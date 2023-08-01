@@ -1,15 +1,106 @@
-###. Table of Contents
-# "Dependencies":#dependencies
-# "Compilation":#compilation
-## "Linux":#linux-specifics
-## "Android":#android-specifics
-## "macOS":#macos-specifics
-## "windows":#Compiling-for-Visual-Studio-or-Windows-SDK
-## "mingw":#Compiling-for-MINGW
+# Table of Contents
+
+* [Options](#Options)
+* [Dependencies](#dependencies)
+* [Compilation](#compilation)
+  * [Linux](#linux-specifics)
+  * [Android](#android-specifics)
+  * [macOS](#macos-specifics)
+  * [windows](#Compiling-for-Visual-Studio-or-Windows-SDK)
+  * [mingw](#Compiling-for-MINGW)
 
 # Options
 
-# `WITH_WINPR_VERBOSE_ASSERT` compiles code with `assert` (even in `Release` mode). Defaults to `ON`, set to `OFF` for (tested) builds
+here are the `CMake` `option` values available to adjust compilation (along with default values)
+The list is not updated regularily, so check the `CMakeLists.txt` files for `option` and `cmake_dependent_option` values
+
+* `WITH_DEBUG_URBDRC` Dump data send/received in URBDRC channel `OFF`
+* `BUILD_SHARED_LIBS` Build shared libraries `ON`
+* `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
+* `BUILD_TESTING` Build library unit tests `ON`
+* `WITH_LIBRARY_VERSIONING` Use library version triplet `ON`
+* `WITH_SHADOW` Compile with shadow server `ON`
+* `WITH_PROXY` Compile with proxy server `ON`
+* `WITH_PLATFORM_SERVER` Compile with platform server `ON`
+* `WITH_PROXY_EMULATE_SMARTCARD` Compile proxy smartcard emulation `OFF`
+* `WITH_PROXY_APP` Compile proxy application `ON`
+* `WITH_PROXY_MODULES` Compile proxy modules `ON`
+* `WITH_SMARTCARD_PCSC` Enable smartcard PCSC backend `ON`
+* `WITH_OPENSC_PKCS11_LINKED` Directly link opensc-pkcs11 `OFF`
+* `WITH_DEBUG_SCHANNEL` Compile support for SCHANNEL debug `OFF`
+* `WITH_KRB5` Compile support for kerberos authentication. ${KRB5_DEFAULT}`
+* `WITH_KRB5_NO_NTLM_FALLBACK` Do not fall back to NTLM if no kerberos ticket available OFF` WITH_KRB5 `OFF`
+* `USE_UNWIND` Use unwind.h to generate backtraces `ON`
+* `WITH_LODEPNG` build WinPR with PNG support `OFF`
+* `WITH_LIBRARY_VERSIONING` Use library version triplet `ON`
+* `BUILD_SHARED_LIBS` Build shared libraries `ON`
+* `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
+* `WITH_VERBOSE_WINPR_ASSERT` Compile with verbose WINPR_ASSERT. `ON`
+* `WITH_WINPR_TOOLS` Build WinPR helper binaries `ON`
+* `WITH_WINPR_DEPRECATED` Build WinPR deprecated symbols `OFF`
+* `WITH_DEBUG_THREADS` Print thread debug messages, enables handle dump ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_EVENTS` Print event debug messages, enables handle dump ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_SYMBOLS` Pack debug symbols to installer `OFF`
+* `WITH_NATIVE_SSPI` Use native SSPI modules ${NATIVE_SSPI}`
+* `WITH_SMARTCARD_INSPECT` Enable SmartCard API Inspector `OFF`
+* `WITH_DEBUG_MUTEX` Print mutex debug messages ${DEFAULT_DEBUG_OPTION}`
+* `WITH_INTERNAL_RC4` Use compiled in rc4 functions instead of OpenSSL/MBedTLS `OFF`
+* `WITH_INTERNAL_MD4` Use compiled in md4 hash functions instead of OpenSSL/MBedTLS `OFF`
+* `WITH_INTERNAL_MD5` Use compiled in md5 hash functions instead of OpenSSL/MBedTLS `OFF`
+* `WITH_UNICODE_BUILTIN ` Use built-in Unicode conversion (don't use system-provided libraries` `OFF`
+* `SSPI_DLL` Define and export SSPI API symbols for usage as a Windows SSPI DLL replacement `OFF`
+* `WITH_DEBUG_NTLM` Print NTLM debug messages ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_NLA` Print authentication related debug messages. ${DEFAULT_DEBUG_OPTION}`
+* `WITH_POLL` Check for and include poll.h `ON`
+* `WITH_PKCS11` encryption, certificate validation, hashing functions ${PKCS11_DEFAULT}`
+* `BUILD_SHARED_LIBS` Build shared libraries `ON`
+* `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
+* `BUILD_TESTING` Build library unit tests `ON`
+* `WITH_LIBRARY_VERSIONING` Use library version triplet `ON`
+* `UWAC_HAVE_PIXMAN_REGION` Use PIXMAN or FreeRDP for region calculations` NOT FREERDP_UNIFIED_BUILD`
+* `BUILD_TESTING` Build automated tests. `ON`
+* `WITH_WEBVIEW` Build with WebView support for AAD login popup browser `OFF`
+* `WITH_WEBVIEW_QT` Build with QtWebEngine support for AAD login broweser popup `OFF`
+* `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
+* `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `WITH_DEBUG_SDL_EVENTS` [dangerous, not for release builds!] Debug SDL events `OFF`
+* `WITH_DEBUG_SDL_KBD_EVENTS` [dangerous, not for release builds!] Debug SDL keyboard events `OFF`
+* `WITH_WIN_CONSOLE` Build ${PROJECT_NAME} with console support `ON`
+* `WITH_WINDOWS_CERT_STORE` Build ${MODULE_NAME} with additional certificate validation against windows certificate store `ON`
+* `WITH_WIN_CONSOLE` Build ${MODULE_NAME} with console support `OFF`
+* `WITH_PROGRESS_BAR` Build ${MODULE_NAME} with connect progress bar (Windows 7+ or 2008 R2+` `ON`
+* `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
+* `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
+* `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `WITH_XINERAMA` [X11] enable xinerama `ON`
+* `WITH_XEXT` [X11] enable Xext `ON`
+* `WITH_XCURSOR` [X11] enalbe Xcursor `ON`
+* `WITH_XV` [X11] enable Xv `ON`
+* `WITH_XI` [X11] enalbe Xi `ON`
+* `WITH_XRENDER` [X11] enable XRender `ON`
+* `WITH_XRANDR` [X11] enable XRandR `ON`
+* `WITH_XFIXES` [X11] enable Xfixes `ON`
+* `WITH_CLIENT_INTERFACE` Build clients as a library with an interface `OFF`
+* `WITH_CLIENT_MAC` Build native mac client `ON`
+* `WITH_FUSE` Build clipboard with FUSE file copy support ${OPT_FUSE_DEFAULT}`
+* `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
+* `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `WITH_X11` build X11 client/server ${OPT_DEFAULT_VAL}`
+* `CMAKE_INTERPROCEDURAL_OPTIMIZATION` Enable LTO linking TRUE`
+* `WITH_SMARTCARD_EMULATE` Emulate smartcards instead of redirecting readers `OFF`
+* `WITH_FREERDP_DEPRECATED` Build FreeRDP deprecated symbols `OFF`
+* `WITH_FREERDP_DEPRECATED_COMMANDLINE` Build FreeRDP deprecated command line options `OFF`
+* `BUILD_SHARED_LIBS` Build shared libraries ${LIB_DEFAULT}`
+* `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
+* `WITH_AAD` Compile with support for Azure AD authentication `ON`
+* `WITH_OPENH264_LOADING` Use LoadLibrary to load openh264 at runtime `OFF`
+* `WITH_VERBOSE_WINPR_ASSERT` Compile with verbose WINPR_ASSERT. `ON`
+* `WITH_RDTK` build rdtk toolkit `ON`
 
 # Dependencies
 
@@ -47,14 +138,14 @@
     ** cJSON (AVD/AAD auth)
     ** libsdl2-ttf and libsdl2 (SDL client)
 
-#### Legacy issues (@md4@, @md5@)
+#### Legacy issues (``md4`, `md5`)
 
-@RDP@ uses a couple of legacy algorithms deep within the protocol which might lead to problems at runtime.
+`RDP` uses a couple of legacy algorithms deep within the protocol which might lead to problems at runtime.
 Ensure, that
-1. @md4@ and @md5@ are supported by your @SSL@ library
+1. `md4` and `md5` are supported by your `SSL` library
   * Also ensure you have the correct runtime configuration that allows these hashes
 
-1. Compile in @md4@ or @md5@ with @WITH_INTERNAL_MD4@ or @WITH_INTERNAL_MD5@
+1. Compile in `md4` or `md5` with `WITH_INTERNAL_MD4` or `WITH_INTERNAL_MD5`
 
 # Compilation 
 
@@ -71,15 +162,15 @@ cd FreeRDP
 
 #### Dependencies
 
-* Install <pre><code>flatpak</code></pre> and configure "flathub.org":https://flatpak.org/setup/
-** Install <pre><code>flatpak install flathub org.freedesktop.Platform//19.08</code></pre>
-** Install <pre><code>flatpak install flathub org.freedesktop.Platform.ffmpeg-full//19.08</code></pre>
-** Install <pre><code>flatpak install flathub org.freedesktop.Sdk//19.08</code></pre>
+* Install `flatpak` and configure "flathub.org":https://flatpak.org/setup/
+  * Install `flatpak install flathub org.freedesktop.Platform//19.08`
+  * Install `flatpak install flathub org.freedesktop.Platform.ffmpeg-full//19.08`
+  * Install `flatpak install flathub org.freedesktop.Sdk//19.08`
 
 #### Compilation
 
-* Run <pre><code>flatpak-builder --repo=repo <build dir> packaging/flatpak/com.freerdp.FreeRDP.json</code></pre> from the checkout root
-* For a easy to install package run <pre><code>flatpak build-bundle repo com.freerdp.FreeRDP.flatpak com.freerdp.FreeRDP --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo</code></pre>
+* Run `flatpak-builder --repo=repo <build dir> packaging/flatpak/com.freerdp.FreeRDP.json` from the checkout root
+* For a easy to install package run `flatpak build-bundle repo com.freerdp.FreeRDP.flatpak com.freerdp.FreeRDP --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo`
 
 
 #### Installation
