@@ -6,8 +6,8 @@
   * [Linux](#linux-specifics)
   * [Android](#android-specifics)
   * [macOS](#macos-specifics)
-  * [windows](#Compiling-for-Visual-Studio-or-Windows-SDK)
-  * [mingw](#Compiling-for-MINGW)
+  * [windows](#compiling-for-visual-studio-or-windows-sdk)
+  * [mingw](#compiling-for-mingw)
 
 # Options
 
@@ -424,3 +424,7 @@ cmake --build <path to build dir> --target install
 2. Create a toolchain file for `CMake` to pick up libraries/compilers https://cmake.org/cmake/help/book/mastering-cmake/chapter/Cross%20Compiling%20With%20CMake.html (fedora has `mingw64-cmake` doing that for you)
 3. `cmake -GNinja -B<builddir> -S<sourcedir> -DCMAKE_TOOLCHAIN_FILE=<toolchain.cmake> -DCMAKE_INSTALL_PREFIX=<install prefix>`
 3. `cmake --build <builddir> --target install`
+
+### Detailed instructions for building dependencies
+
+TODO
