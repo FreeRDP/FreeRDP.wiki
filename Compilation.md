@@ -425,16 +425,96 @@ cmake --build <path to build dir> --target install
 3. `cmake -GNinja -B<builddir> -S<sourcedir> -DCMAKE_TOOLCHAIN_FILE=<toolchain.cmake> -DCMAKE_INSTALL_PREFIX=<install prefix>`
 3. `cmake --build <builddir> --target install`
 
-### Toolchain file for debian
+### Debian build
+
+#### Build OpenSSL
+
+to build the library static add `no-shared` to the `Configure` options
+
+```
+git clone -b openssl-3.1.1 https://github.com/openssl/openssl.git
+cd openssl
+./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=<your install path>
+make -j build_sw
+make -j install_sw
+```
+
+#### Toolchain file for debian (mingw64)
 
 ```
 SET(CMAKE_SYSTEM_NAME Windows)
 
 SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
 SET(CMAKE_CXX_COMPILER /usr/bin/x86_64-w64-mingw32-g++)
-SET(CMAKE_RC_COMPILER_INIT /usr/bin/i686-w64-mingw32-windres)
+SET(CMAKE_RC_COMPILER_INIT /usr/bin/x86_64-w64-mingw32-windres)
 
 SET(CMAKE_SYSROOT /usr/x86_64-w64-mingw32)
+```
+
+#### Build cJSON
+
+Build static and shared libs in one go
+
+```
+git clone --depth 1 -b v1.7.16 https://github.com/DaveGamble/cJSON.git
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B cJSON-build -S cJSON -DCMAKE_BUILD_TYPE=Release -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_AND_STATIC_LIBS=ON -DCMAKE_INSTALL_PREFIX=<your install path>
+cmake --build cJSON-build --target install
+```
+
+#### Build SDL2
+
+Build static and shared libs in one go
+
+```
+git clone --depth 1 -b release-2.28.1 https://github.com/libsdl-org/SDL.git
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B SDL-build -S SDL -DCMAKE_BUILD_TYPE=Release -DSDL_TEST=OFF -DSDL_TESTS=OFF -DSDL_STATIC_PIC=ON -DCMAKE_INSTALL_PREFIX=<your install path>
+cmake --build SDL-build --target install
+```
+
+#### Build SDL2_ttf
+
+to build a static library add `-DBUILD_SHARED_LIBS=OFF` 
+
+```
+git clone --depth 1 --shallow-submodules --recurse-submodules -b release-2.20.2 https://github.com/libsdl-org/SDL_ttf.git
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B SDL_ttf-build -S SDL_ttf -DCMAKE_BUILD_TYPE=Release -DSDL2TTF_HARFBUZZ=ON -DSDL2TTF_FREETYPE=ON -DSDL2TTF_VENDORED=ON -DFT_DISABLE_ZLIB=OFF -DSDL2TTF_SAMPLES=OFF -DCMAKE_INSTALL_PREFIX=<your install path>
+cmake --build SDL_ttf-build --target install
+```
+
+#### libusb (optional)
+
+```
+git clone -b v1.0.26 https://github.com/libusb/libusb.git
+
+TODO
+```
+
+#### FFMPEG (optional)
+
+```
+git clone --depth 1 -b n6.0 https://github.com/FFmpeg/FFmpeg.git
+
+TODO
+```
+
+#### openh264 (optional)
+
+```
+git clone --depth 1 -b v2.3.1 https://github.com/cisco/openh264.git
+
+TODO
+```
+
+#### Build FreeRDP
+
+* Disable USB with `-DCHANNEL_URBDRC=OFF` ([libusb](#libusb-optional) required for `ON`)
+* Enable OpenH264 with `-DWITH_OPENH264=ON`
+* Enable FFMPEG with `-DWITH_FFMPEG=ON -DWITH_SWSCALE=ON -DWITH_DSP_FFMPEG=ON`
+
+```
+git clone --depth 1 https://github.com/freerdp/freerdp.git
+cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B freerdp-build -S freerdp -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<your install path> -DWITH_SERVER=ON -DWITH_SAMPLE=ON -DWITH_PLATFORM_SERVER=OFF -DUSE_UNWIND=OFF
+cmake --build SDL_ttf-build --target install
 ```
 
 ### Detailed instructions for building dependencies
