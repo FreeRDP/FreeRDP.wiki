@@ -510,13 +510,12 @@ TODO
 * Disable USB with `-DCHANNEL_URBDRC=OFF` ([libusb](#libusb-optional) required for `ON`)
 * Enable OpenH264 with `-DWITH_OPENH264=ON`
 * Enable FFMPEG with `-DWITH_FFMPEG=ON -DWITH_SWSCALE=ON -DWITH_DSP_FFMPEG=ON`
+* Build static binaris/libraries with `-DBUILD_SHARED_LIBS=OFF` 
+
+NOTE: Check your c++ compiler/libs are up to date, the ones shipped with debian 12 might lack some features. In that case disable our C++ projecst with `-DWITH_CLIENT_SDL=OFF -DWITH_PROXY_MODULES=OFF`
 
 ```
 git clone --depth 1 https://github.com/freerdp/freerdp.git
 cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B freerdp-build -S freerdp -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<your install path> -DWITH_SERVER=ON -DWITH_SAMPLE=ON -DWITH_PLATFORM_SERVER=OFF -DUSE_UNWIND=OFF
 cmake --build SDL_ttf-build --target install
 ```
-
-### Detailed instructions for building dependencies
-
-TODO
