@@ -460,6 +460,12 @@ SET(CMAKE_SYSTEM_NAME Windows)
 SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
 SET(CMAKE_CXX_COMPILER /usr/bin/x86_64-w64-mingw32-g++)
 SET(CMAKE_RC_COMPILER_INIT /usr/bin/x86_64-w64-mingw32-windres)
+SET(CMAKE_AR /usr/bin/x86_64-w64-mingw32-ar)
+SET(CMAKE_C_COMPILER_AR /usr/bin/x86_64-w64-mingw32-ar)
+SET(CMAKE_CXX_COMPILER_AR /usr/bin/x86_64-w64-mingw32-ar)
+SET(CMAKE_RANLIB /usr/bin/x86_64-w64-mingw32-ranlib)
+SET(CMAKE_C_COMPILER_RANLIB /usr/bin/x86_64-w64-mingw32-ranlib)
+SET(CMAKE_CXX_COMPILER_RANLIB /usr/bin/x86_64-w64-mingw32-ranlib)
 
 SET(CMAKE_SYSROOT /usr/x86_64-w64-mingw32)
 ```
