@@ -434,7 +434,7 @@ sudo dnf install mingw64-zlib.noarch mingw64-winpthreads.noarch mingw64-pixman.n
 mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/cJSON -S<cJSON source> -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_AND_STATIC_LIBS=ON
 cmake --build mingw64/cJSON --target install
 
-mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/freerdp -S<freerdp source>
+mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/freerdp -S<freerdp source> -DCMAKE_PREFIX_PATH="<your install path>;/usr/x86_64-w64-mingw32/sys-root/mingw"
 cmake --build mingw64/freerdp --target install
 ```
 
