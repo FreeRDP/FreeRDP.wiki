@@ -425,6 +425,19 @@ cmake --build <path to build dir> --target install
 3. `cmake -GNinja -B<builddir> -S<sourcedir> -DCMAKE_TOOLCHAIN_FILE=<toolchain.cmake> -DCMAKE_INSTALL_PREFIX=<install prefix>`
 3. `cmake --build <builddir> --target install`
 
+### Fedora build
+
+with Fedora it is quite easy to do, just run
+```
+sudo dnf install mingw64-zlib.noarch mingw64-winpthreads.noarch mingw64-pixman.noarch mingw64-openssl.noarch mingw64-libstdc++.x86_64 mingw64-libgcc.x86_64 mingw64-jsoncpp.noarch mingw64-SDL2.noarch mingw64-SDL2_ttf.noarch mingw64-crt.noarch mingw64-fontconfig.noarch mingw64-gsm.noarch mingw64-harfbuzz.noarch mingw64-gcc-c++.x86_64 mingw64-gcc.x86_64 mingw64-libgcc.x86_64
+
+mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/cJSON -S<cJSON source> -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_AND_STATIC_LIBS=ON
+cmake --build mingw64/cJSON --target install
+
+mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/freerdp -S<freerdp source>
+cmake --build mingw64/freerdp --target install
+```
+
 ### Debian build
 
 #### Build OpenSSL
