@@ -1,5 +1,15 @@
 This page collects migration notes to port your code from FreeRDP 2 to FreeRDP 3.
 
+# Deprecation macros
+
+The following `CMake` options are available to control compiling in deprecated functionality:
+
+* `WITH_FREERDP_DEPRECATED`
+* `WITH_FREERDP_DEPRECATED_COMMANDLINE`
+* `WITH_WINPR_DEPRECATED`
+
+They default to `OFF` but for compatibility with older software building on `FreeRDP` it might be useful to turn (some) to `ON`
+
 # Deprecated fields 
 ## In `rdpSettings`
 
