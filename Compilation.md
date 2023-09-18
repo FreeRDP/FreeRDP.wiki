@@ -322,6 +322,12 @@ Use it like `xfreerdp ...`
 
 ### Compiling from sources (native client)
 
+* check out the linux source compile below, the `cmake` command lines apply 1:1 to mac os.
+you need to adjust the `toolchain` file with the proper paths to your compiler and set the target architecture.
+*for universal binaries you need to add all architectures to [CMAKE_OSX_ARCHITECTURES](https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_ARCHITECTURES.html)
+
+below here older, more specific instructions (might be outdated):
+
 1. You'll need cmake in order to build from source.
 2. You need OpenSSL (with development headers)
 3. You need FFMPEG (swscale, H264, AAC)
