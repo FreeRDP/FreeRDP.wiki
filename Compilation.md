@@ -322,7 +322,7 @@ Use it like `xfreerdp ...`
 
 ### Compiling from sources (native client)
 
-* check out the linux source compile below, the `cmake` command lines apply 1:1 to mac os.
+* check out the linux source compile below, the `cmake` command lines apply 1:1 to [mingw](#compiling-for-mingw)
 you need to adjust the `toolchain` file with the proper paths to your compiler and set the target architecture.
 *for universal binaries you need to add all architectures to [CMAKE_OSX_ARCHITECTURES](https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_ARCHITECTURES.html)
 
