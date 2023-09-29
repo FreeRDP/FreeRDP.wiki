@@ -163,9 +163,6 @@ cd FreeRDP
 #### Dependencies
 
 * Install `flatpak` and configure "flathub.org":https://flatpak.org/setup/
-  * Install `flatpak install flathub org.freedesktop.Platform//19.08`
-  * Install `flatpak install flathub org.freedesktop.Platform.ffmpeg-full//19.08`
-  * Install `flatpak install flathub org.freedesktop.Sdk//19.08`
 
 #### Compilation
 
