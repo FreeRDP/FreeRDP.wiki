@@ -3,6 +3,7 @@
 * [Options](#Options)
 * [Dependencies](#dependencies)
 * [Compilation](#compilation)
+  * [common](#common-instructions)
   * [Linux](#linux-specifics)
   * [Android](#android-specifics)
   * [macOS](#macos-specifics)
@@ -110,6 +111,7 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
 
 ## Client
 
+* `uriparser` for parsing clipboard urls (optional, linux only)
 * `libusb` for raw USB redirection
 * Sound (microphone and playback) requires a encoder/decoder for various formats. That can be:
     ** `FFMPEG` does all encoding/decoding
@@ -138,14 +140,14 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
     ** cJSON (AVD/AAD auth)
     ** libsdl2-ttf and libsdl2 (SDL client)
 
-#### Legacy issues (``md4`, `md5`)
+#### Legacy issues (`rc4`, md4`, `md5`)
 
 `RDP` uses a couple of legacy algorithms deep within the protocol which might lead to problems at runtime.
 Ensure, that
-1. `md4` and `md5` are supported by your `SSL` library
+1. `rc4`, `md4` and `md5` are supported by your `SSL` library
   * Also ensure you have the correct runtime configuration that allows these hashes
 
-1. Compile in `md4` or `md5` with `WITH_INTERNAL_MD4` or `WITH_INTERNAL_MD5`
+1. Compile in `rc4`, `md4` or `md5` with `WITH_INTERNAL_RC4`, `WITH_INTERNAL_MD4` or `WITH_INTERNAL_MD5`
 
 # Compilation 
 
@@ -154,6 +156,185 @@ First, you'll need to get the sources. Everything below assumes you'll have chec
 ```
 git clone https://github.com/FreeRDP/FreeRDP.git
 cd FreeRDP
+```
+
+## Common instructions
+
+See "Build Options":https://github.com/FreeRDP/FreeRDP/wiki/Build-Options for a list of options for `FreeRDP`.
+
+#### Build OpenSSL
+
+1. to build the library static add `no-shared` to the `Configure` options
+1. basic steps are similar on all OS, but the detailed `./Configure` options might vary, check https://wiki.openssl.org/index.php/Compilation_and_Installation for further details
+
+```
+git clone -b openssl-3.1.1 https://github.com/openssl/openssl.git
+cd openssl
+./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=<your install path>
+make -j build_sw
+make -j install_sw
+```
+
+#### Build uriparser
+
+Build static or shared lib, set `-DBUILD_SHARED_LIBS=ON|OFF` accordingly
+
+```
+git clone --depth 1 -b uriparser-0.9.7 https://github.com/uriparser/uriparser.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B uriparser-build \
+    -S uriparser \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DURIPARSER_BUILD_DOCS=OFF \
+    -DURIPARSER_BUILD_TESTS=OFF
+cmake --build uriparser-build
+cmake --install uriparser-build
+```
+
+#### Build cJSON
+
+Build static and shared libs in one go
+
+```
+git clone --depth 1 -b v1.7.16 https://github.com/DaveGamble/cJSON.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B cJSON-build \
+    -S cJSON \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DENABLE_CJSON_TEST=OFF \
+    -DBUILD_SHARED_AND_STATIC_LIBS=ON 
+cmake --build cJSON-build
+cmake --install cJSON-build
+```
+
+#### Build SDL2
+
+Build static and shared libs in one go
+
+```
+git clone --depth 1 -b release-2.28.1 https://github.com/libsdl-org/SDL.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B SDL-build \
+    -S SDL \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DSDL_TEST=OFF \
+    -DSDL_TESTS=OFF \
+    -DSDL_STATIC_PIC=ON 
+cmake --build SDL-build
+cmake --install SDL-build
+```
+
+#### Build SDL2_ttf
+
+Build static or shared lib, set `-DBUILD_SHARED_LIBS=ON|OFF` accordingly
+
+```
+git clone --depth 1 --shallow-submodules --recurse-submodules -b release-2.20.2 https://github.com/libsdl-org/SDL_ttf.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B SDL_ttf-build \
+    -S SDL_ttf \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DSDL2TTF_HARFBUZZ=ON \
+    -DSDL2TTF_FREETYPE=ON \
+    -DSDL2TTF_VENDORED=ON \
+    -DFT_DISABLE_ZLIB=OFF \
+    -DSDL2TTF_SAMPLES=OFF
+cmake --build SDL_ttf-build
+cmake --install SDL_ttf-build
+```
+
+#### libusb (optional)
+
+Build static or shared lib, set `-DLIBUSB_BUILD_SHARED_LIBS=ON|OFF` accordingly
+NOTE: we're using a 3rd party repo here to build with `CMake` as that is easier to handle for cross compilation
+
+```
+git clone --depth 1 --shallow-submodules --recurse-submodules -b v1.0.26 https://github.com/libusb/libusb-cmake.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B libusb-cmake-build \
+    -S libusb-cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DLIBUSB_BUILD_EXAMPLES=OFF \
+    -DLIBUSB_BUILD_TESTING=OFF \
+    -DLIBUSB_ENABLE_DEBUG_LOGGING=OFF
+cmake --build libusb-cmake-build
+cmake --install libusb-cmake-build
+```
+
+#### FFMPEG (optional)
+
+```
+git clone --depth 1 -b n6.0 https://github.com/FFmpeg/FFmpeg.git
+
+TODO
+until this is updated deactivate during FreeRDP build with:
+-DWITH_FFMPEG=OFF -DWITH_SWSCALE=OFF
+
+or figure out how to compile for your platform (and maybe create a pull request/issue with updated instructions)
+```
+
+#### openh264 (optional)
+
+Build static and shared libs in one go
+
+TODO: How to configure a toolchain file?
+
+```
+git clone --depth 1 -b v2.3.1 https://github.com/cisco/openh264.git
+meson setup \
+    -Dprefix=<your install path> \
+    -Db_pie=true \
+    -Db_lto=true \
+    -Dbuildtype=release \
+    -Dpkgconfig.relocatable=true \
+    -Dtests=disabled \
+    -Ddefault_library=both \
+    openh264-build \
+    openh264
+ninja -C openh264-build
+ninja -C openh264-build install
+```
+
+#### Build FreeRDP
+
+* Disable USB with `-DCHANNEL_URBDRC=OFF` ([libusb](#libusb-optional) required for `ON`)
+* Enable OpenH264 with `-DWITH_OPENH264=ON`
+* Enable FFMPEG with `-DWITH_FFMPEG=ON -DWITH_SWSCALE=ON -DWITH_DSP_FFMPEG=ON`
+* Build static binaris/libraries with `-DBUILD_SHARED_LIBS=OFF` 
+* Build fully static (including runtime) with `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded` (windows) `-DCMAKE_FIND_LIBRARY_SUFFIXES=".a"` (others)
+
+NOTE: Check your c++ compiler/libs are up to date, the ones shipped with debian 12 might lack some features. In that case disable our C++ projecst with `-DWITH_CLIENT_SDL=OFF -DWITH_PROXY_MODULES=OFF`
+
+```
+git clone --depth 1 https://github.com/freerdp/freerdp.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B freerdp-build \
+    -S freerdp \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DWITH_SERVER=ON \
+    -DWITH_SAMPLE=ON \
+    -DWITH_PLATFORM_SERVER=OFF \
+    -DUSE_UNWIND=OFF
+cmake --build freerdp-build
+cmake --install freerdp-build
 ```
 
 ## Linux Specifics
@@ -186,15 +367,65 @@ cd FreeRDP
 
 _debian based_
 
-```
-sudo apt-get install ninja-build build-essential git-core debhelper cdbs dpkg-dev autotools-dev cmake pkg-config xmlto libssl-dev docbook-xsl xsltproc libxkbfile-dev libx11-dev libwayland-dev libxrandr-dev libxi-dev libxrender-dev libxext-dev libxinerama-dev libxfixes-dev libxcursor-dev libxv-dev libxdamage-dev libxtst-dev libcups2-dev libpcsclite-dev libasound2-dev libpulse-dev libjpeg-dev libgsm1-dev libusb-1.0-0-dev libudev-dev libdbus-glib-1-dev uuid-dev libxml2-dev libgstreamer1.0-dev libgstreamer0.10-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base0.10-dev libfaad-dev libfaac-dev libsdl2-dev libsdl2-tty-dev libcjson-dev libpkcs11-helper1-dev
-```
+the following installs all (even optional) libraries to build everything `FreeRDP` is capable of supporting:
 
-Building 2.10.0 or `master` requires:
-
-`sudo apt-get install libavutil-dev libavcodec-dev libavresample-dev`
+```
+sudo apt-get install \
+    ninja-build \
+    build-essential \
+    git-core \
+    debhelper \
+    cdbs \
+    dpkg-dev \
+    cmake \
+    pkg-config \
+    xmlto \
+    libssl-dev \
+    docbook-xsl \
+    xsltproc \
+    libxkbfile-dev \
+    libx11-dev \
+    libwayland-dev \
+    libxrandr-dev \
+    libxi-dev \
+    libxrender-dev \
+    libxext-dev \
+    libxinerama-dev \
+    libxfixes-dev \
+    libxcursor-dev \
+    libxv-dev \
+    libxdamage-dev \
+    libxtst-dev \
+    libcups2-dev \
+    libpcsclite-dev \
+    libasound2-dev \
+    libpulse-dev \
+    libgsm1-dev \
+    libusb-1.0-0-dev \
+    uuid-dev \
+    libxml2-dev \
+    libfaad-dev \
+    libfaac-dev \
+    libsdl2-dev \
+    libsdl2-tty-dev \
+    libcjson-dev \
+    libpkcs11-helper-dev \
+    liburiparser-dev \
+    libkrb5-multidev \
+    libsystemd-dev \
+    libfuse3-dev \
+    libswscale-dev \
+    libcairo2-dev \
+    libavutil-dev \
+    libavcodec-dev \
+    libavresample-dev \
+    libwebkit2gtk-4.0-dev \
+    libpkcs11-helper1-dev
+```
 
 _rhel based_
+
+TODO: review and update missing
 
 ```
 sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
@@ -205,87 +436,47 @@ sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel 
 _Fedora 38 and close relatives_
 
 ```
-sudo dnf -y install ninja-build cups-devel dbus-glib-devel dbus-devel systemd-devel libuuid-devel pulseaudio-libs-devel gcc-c++ libXrandr-devel \
-  faac faac-devel faad2-devel gsm-devel gcc cmake openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
-  libXi-devel libXdamage-devel libXv-devel libxkbfile-devel alsa-lib-devel cups-devel ffmpeg-devel glib2-devel libusb-devel
+sudo dnf -y install \
+    ninja-build \
+    cups-devel \
+    systemd-devel \
+    libuuid-devel \
+    pulseaudio-libs-devel \
+    gcc-c++ libXrandr-devel \
+    faac-devel \
+    faad2-devel \
+    gsm-devel \
+    gcc \
+    cmake \
+    openssl-devel \
+    libX11-devel \
+    libXext-devel \
+    libXinerama-devel \
+    libXcursor-devel \
+    libXi-devel \
+    libXdamage-devel \
+    libXv-devel \
+    libxkbfile-devel \
+    alsa-lib-devel \
+    ffmpeg-devel \
+    libusb-devel \
+    uriparser-devel \
+    SDL2-devel \
+    SDL2_ttf-devel \
+    pkcs11-helper-devel \
+    webkit2gtk4.0-devel \
+    krb5-devel \
+    cjson-devel \
+    cairo-devel \
+    libswscale-free-devel \
+    soxr-devel \
+    wayland-devel \
+    wayland-protocols-devel
 ```
 
-Optionally, you can install the following dependencies:
+_compilation & installation_
 
-_debian based_
-
-`sudo apt-get install libcunit1-dev libdirectfb-dev xmlto doxygen libxtst-dev`
-
-where cunit is for the unit tests, directfb is for dfreerdp, xmlto is for man pages, and doxygen for API documentation.
-
-#### Generating makefiles using cmake:
-
-FreeRDP uses cmake to create the Makefiles necessary to build the project. The following cmake command turns on some common options (including USB redirect, various audio codecs, and sound subsystems)
-
-`cmake -GNinja -DCHANNEL_URBDRC=ON -DWITH_DSP_FFMPEG=ON -DWITH_CUPS=ON -DWITH_PULSE=ON  -DWITH_FAAC=ON -DWITH_FAAD2=ON -DWITH_GSM=ON -B<your build directory> -H<your FreeRDP source directory>`
-
-Review the output of your cmake command *carefully*: if you're hoping to use a feature of FreeRDP, cmake must have that feature turned on (typically with a `-DWITH_XXX=ON`), and it also must find all the necessary files for that feature to be built. This will often include extra -dev or -devel packages which provide specific header files for the compilers used.
-At this point, you can use `ccmake <your build directory>` to reviews the build options selected and change them to your liking.
-
-### Build:
-
-`cmake --build <your build directory>` will compile the project for you 
-
-If you are using Eclipse, you can also generate Eclipse project files:
-
-`cmake -G "Eclipse CDT4 - Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug <your build directory>`
-
-See "Build Options":https://github.com/FreeRDP/FreeRDP/wiki/Build-Options for a list of options.
-
-
-### Install:
-
-`cmake --build <your build directory> --target install` will install FreeRDP on your system
-
-with `cmake --build <your build directory> --target package` you can create tarballs for deployment.
-
-You should now have `xfreerdp` installed in `/usr/local/bin`:
-
-```
-awake@envy:~$ which xfreerdp
-/usr/local/bin/xfreerdp
-```
-
-And you should be able to review the build flags actually determined during the compilation:
-
-```
-awake@envy:~$ xfreerdp /buildconfig
-This is FreeRDP version 2.0.0-dev3 (4d0876fcc)
-Build configuration: BUILD_TESTING=OFF BUILTIN_CHANNELS=ON HAVE_AIO_H=1 HAVE_EXECINFO_H=1 HAVE_FCNTL_H=1 HAVE_INTTYPES_H=1 HAVE_JOURNALD_H=TRUE HAVE_MATH_C99_LONG_DOUBLE=1 HAVE_POLL_H=1 HAVE_PTHREAD_MUTEX_TIMEDLOCK=ON HAVE_PTHREAD_MUTEX_TIMEDLOCK_LIB=1 HAVE_PTHREAD_MUTEX_TIMEDLOCK_SYMBOL= HAVE_SYSLOG_H=1 HAVE_SYS_EVENTFD_H=1 HAVE_SYS_FILIO_H= HAVE_SYS_MODEM_H= HAVE_SYS_SELECT_H=1 HAVE_SYS_SOCKIO_H= HAVE_SYS_STRTIO_H= HAVE_SYS_TIMERFD_H=1 HAVE_TM_GMTOFF=1 HAVE_UNISTD_H=1 HAVE_XI_TOUCH_CLASS=1 WITH_ALSA=ON WITH_CCACHE=ON WITH_CHANNELS=ON WITH_CLIENT=ON WITH_CLIENT_AVAILABLE=1 WITH_CLIENT_CHANNELS=ON WITH_CLIENT_CHANNELS_AVAILABLE=1 WITH_CLIENT_COMMON=ON WITH_CLIENT_INTERFACE=OFF WITH_CUPS=OFF WITH_DEBUG_ALL=OFF WITH_DEBUG_CAPABILITIES=OFF WITH_DEBUG_CERTIFICATE=OFF WITH_DEBUG_CHANNELS=OFF WITH_DEBUG_CLIPRDR=OFF WITH_DEBUG_DVC=OFF WITH_DEBUG_KBD=OFF WITH_DEBUG_LICENSE=OFF WITH_DEBUG_MUTEX=OFF WITH_DEBUG_NEGO=OFF WITH_DEBUG_NLA=OFF WITH_DEBUG_NTLM=OFF WITH_DEBUG_RAIL=OFF WITH_DEBUG_RDP=OFF WITH_DEBUG_RDPDR=OFF WITH_DEBUG_RDPEI=OFF WITH_DEBUG_REDIR=OFF WITH_DEBUG_RFX=OFF WITH_DEBUG_RINGBUFFER=OFF WITH_DEBUG_SCARD=OFF WITH_DEBUG_SND=OFF WITH_DEBUG_SVC=OFF WITH_DEBUG_SYMBOLS=OFF WITH_DEBUG_THREADS=OFF WITH_DEBUG_TIMEZONE=OFF WITH_DEBUG_TRANSPORT=OFF WITH_DEBUG_TSG=OFF WITH_DEBUG_TSMF=OFF WITH_DEBUG_WND=OFF WITH_DEBUG_X11=OFF WITH_DEBUG_X11_CLIPRDR=OFF WITH_DEBUG_X11_LOCAL_MOVESIZE=OFF WITH_DEBUG_XV=OFF WITH_DIRECTFB=OFF WITH_DSP_EXPERIMENTAL=OFF WITH_DSP_FFMPEG=ON WITH_EVENTFD_READ_WRITE=1 WITH_FAAC=ON WITH_FAAD2=OFF WITH_FFMPEG=TRUE WITH_FFMPEG=TRUE WITH_GFX_H264=ON WITH_GPROF=OFF WITH_GSM=OFF WITH_GSSAPI=OFF WITH_GSTREAMER_0_10=OFF WITH_GSTREAMER_1_0=OFF WITH_ICU=OFF WITH_IPP=OFF WITH_JPEG=OFF WITH_LAME=OFF WITH_LIBRARY_VERSIONING=ON WITH_LIBSYSTEMD=ON WITH_MACAUDIO=OFF WITH_MACAUDIO=OFF WITH_MACAUDIO_AVAILABLE=0 WITH_MANPAGES=ON WITH_MBEDTLS=OFF WITH_OPENH264=OFF WITH_OPENSLES=OFF WITH_OPENSSL=ON WITH_OSS=ON WITH_PCSC=OFF WITH_PROFILER=OFF WITH_PULSE=ON WITH_SAMPLE=OFF WITH_SANITIZE_ADDRESS=OFF WITH_SANITIZE_ADDRESS_AVAILABLE=1 WITH_SANITIZE_MEMORY=OFF WITH_SANITIZE_MEMORY_AVAILABLE=1 WITH_SANITIZE_THREAD=OFF WITH_SANITIZE_THREAD_AVAILABLE=1 WITH_SERVER=OFF WITH_SERVER_INTERFACE=ON WITH_SMARTCARD_INSPECT=OFF WITH_SSE2=ON WITH_THIRD_PARTY=OFF WITH_URBDRC_CLIENT=ON WITH_VALGRIND_MEMCHECK=OFF WITH_VALGRIND_MEMCHECK_AVAILABLE=1 WITH_WAYLAND=OFF WITH_X11=ON WITH_X264=OFF WITH_XCURSOR=ON WITH_XEXT=ON WITH_XFIXES=ON WITH_XI=ON WITH_XINERAMA=ON WITH_XKBFILE=ON WITH_XRANDR=OFF WITH_XRENDER=ON WITH_XSHM=ON WITH_XV=ON WITH_ZLIB=ON
-Build type:          Debug
-CFLAGS:               -fPIC -Wall -Wno-unused-result -Wno-unused-but-set-variable -Wno-deprecated-declarations -fvisibility=hidden -Wimplicit-function-declaration -Wredundant-decls -g
-Compiler:            GNU, 8.1.1
-Target architecture: x64
-```
-
-Plugins are installed in `/usr/local/lib(64)/freerdp`:
-
-```
-awake@envy:/usr/local/lib64/freerdp$ ls
-ibaudin-client-alsa.so  libdisp-client.so   libgeometry-client.so  librdpgfx-client.so       librdpsnd-client-oss.so       libtsmf-client-ffmpeg-decoder.so  libvideo-client.so
-libaudin-client-oss.so   libdrive-client.so  libparallel-client.so  librdpsnd-client-alsa.so  libserial-client.so           libtsmf-client-oss-audio.so
-libaudin-client.so       libecho-client.so   librdpei-client.so     librdpsnd-client-fake.so  libtsmf-client-alsa-audio.so  libtsmf-client.so
-```
-
-After launching FreeRDP at least once, `~/.freerdp` will be created to store known hosts:
-
-```
-awake@envy:~/.freerdp$ ls
-cacert  known_hosts
-```
-
-CA certificates can be added to `~/.freerdp/cacert` for additional trusted CAs.
-
-#### Uninstall:
-
-To uninstall by deleting all created files run:
-
-`sudo xargs rm < install_manifest.txt`
+pproceed with the build as described in [common](#common-instructions)
 
 ## Android specifics
 
@@ -317,47 +508,12 @@ FreeRDP is now available as a homebrew recipe.
 
 Use it like `xfreerdp ...`
 
-### Compiling from sources (native client)
+### Compiling from sources (native and SDL client)
 
-* check out the linux source compile below, the `cmake` command lines apply 1:1 to [mingw](#compiling-for-mingw)
-you need to adjust the `toolchain` file with the proper paths to your compiler and set the target architecture.
-*for universal binaries you need to add all architectures to [CMAKE_OSX_ARCHITECTURES](https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_ARCHITECTURES.html)
-
-below here older, more specific instructions (might be outdated):
-
-1. You'll need cmake in order to build from source.
-2. You need OpenSSL (with development headers)
-3. You need FFMPEG (swscale, H264, AAC)
-4. You need cjson (for AzureAD PAA authentication)
-
-Install it if you don't have it already, then to make a universal binary build, use:
-
-`cmake -DCMAKE_OSX_ARCHITECTURES:STRING=i386;x86_64 -DCMAKE_INSTALL_PREFIX=<installdir> -B<builddir> -S<sourcedir> && cmake --build <builddir> && cmake --install <builddir>`
-
-To make a 64-bit only binary:
-
-`cmake -DCMAKE_OSX_ARCHITECTURES:STRING=x86_64 -DCMAKE_INSTALL_PREFIX=<installdir> -B<builddir> -S<sourcedir> && cmake --build <builddir> && cmake --install <builddir>`
-
-### OpenSSL in MacOS
-
-If you've got CMake error about OpenSSL
-
-```
-CMake Error at /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
-  Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the
-  system variable OPENSSL_ROOT_DIR (missing: OPENSSL_INCLUDE_DIR)
-Call Stack (most recent call first):
-  /usr/local/Cellar/cmake/3.11.1/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
-  cmake/FindOpenSSL.cmake:333 (find_package_handle_standard_args)
-```
-
-try to setup OpenSSL environment variables while configuring build. For example, using OpenSSL libraries from Homebrew:
-
-```
-export PKG_CONFIG_PATH=$(brew --prefix)/opt/openssl/lib/pkgconfig
-cmake .
-cmake --build .
-```
+1. create a toolchain file for your system:
+   1. `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"` for a universal build (or just set the architecture if you only want one)
+   1. `-DCMAKE_OSX_DEPLOYMENT_TARGET=14` to set `-mmacosx-version-min` to macOS 14 (or any other version you desire and is supported by your toolchain)
+1. with that toolchain then proceed with the build as described in [common](#common-instructions)
 
 ## Compiling for Visual Studio or Windows SDK
 
@@ -368,58 +524,12 @@ cmake --build .
 * "cmake":https://cmake.org/
 * "nasm":https://www.nasm.us
 * "perl":https://www.perl.org
-* "openh264":https://www.openh264.org/ (optional, but highly recommended for GFX-AVC modes)
-* "openssl":https://www.openssl.org
-* "libusb":https://github.com/libusb/libusb/releases (how-to: "configure/disable":https://github.com/FreeRDP/FreeRDP/issues/7225#issuecomment-899726682)
-* "freerdp":https://github.com/FreeRDP/FreeRDP
 
-### Obtaining the source
 
-This will check out current master of dependencies. If specific 
-```
-git clone https://github.com/cisco/openh264.git -b<branch|tag>
-git clone https://github.com/openssl/openssl.git -b<branch|tag>
-git clone https://github.com/FreeRDP/freerdp.git -b<branch|tag>
-```
-
-### Preparing the build
-
-* Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
+1. Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
 ** Ensure the correct environment is used (32 or 64 bit)
-* Add `meson`, `nasm`, `perl` and `cmake` binary directories to the path (e.g. `set PATH=c:\program files\cmake\bin;%PATH%`, ...)
-
-### Building
-
-#### OpenH264
-
-```
-meson setup <path to source> <path to build directory>
-meson configure <path to build directory> -Dprefix=<path to install directory> -Dbuildtype=release
-ninja install
-```
-
-#### OpenSSL
-
-```
-cd  <path to build directory>
-perl <path to source>/Configure shared --prefix=<path to install directory> VC-WIN32 (or `VC-WIN64A` for 64 bit builds)
-nmake depend
-nmake install_dev
-```
-
-#### FFMPEG
-
-TODO
-
-#### FreeRDP
-
-```
-cmake -GNinja -B<path to build dir> -H<path to source> -DCMAKE_INSTALL_PREFIX=<path to install directory> -DCMAKE_BUILD_TYPE=Release
-cmake --build <path to build dir> --target install
-```
-
-* "Windows with Visual C 2010":/FreeRDP/FreeRDP/wiki/Build-on-Windows-with-Visual-C---2010
-* "Windows Visual C 2012":/FreeRDP/FreeRDP/wiki/Build-on-Windows-Visual-C---2012-(32-and-64-bit)
+1. Ensure `meson`, `cmake`, `ninja`, `nasm`, `perl` and `git` are in your `PATH`
+1. from that prompt then proceed with the build as described in [common](#common-instructions)
 
 ## Compiling for MINGW
 
@@ -430,30 +540,15 @@ cmake --build <path to build dir> --target install
 
 ### Fedora build
 
-with Fedora it is quite easy to do, just run
+with Fedora it is quite easy to do, just
+
+1. Install
 ```
 sudo dnf install mingw64-zlib.noarch mingw64-winpthreads.noarch mingw64-pixman.noarch mingw64-openssl.noarch mingw64-libstdc++.x86_64 mingw64-libgcc.x86_64 mingw64-jsoncpp.noarch mingw64-SDL2.noarch mingw64-SDL2_ttf.noarch mingw64-crt.noarch mingw64-fontconfig.noarch mingw64-gsm.noarch mingw64-harfbuzz.noarch mingw64-gcc-c++.x86_64 mingw64-gcc.x86_64 mingw64-libgcc.x86_64
-
-mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/cJSON -S<cJSON source> -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_AND_STATIC_LIBS=ON
-cmake --build mingw64/cJSON --target install
-
-mingw64-cmake -GNinja -DCMAKE_INSTALL_PREFIX=<your install path> -DCMAKE_BUILD_TYPE=Release -Bmingw64/freerdp -S<freerdp source> -DCMAKE_PREFIX_PATH="<your install path>;/usr/x86_64-w64-mingw32/sys-root/mingw"
-cmake --build mingw64/freerdp --target install
 ```
+1. then proceed with the build as described in [common](#common-instructions) (replace `cmake` configuration calls with `mingw64-cmake`)
 
 ### Debian build
-
-#### Build OpenSSL
-
-to build the library static add `no-shared` to the `Configure` options
-
-```
-git clone -b openssl-3.1.1 https://github.com/openssl/openssl.git
-cd openssl
-./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=<your install path>
-make -j build_sw
-make -j install_sw
-```
 
 #### Toolchain file for debian (mingw64)
 
@@ -479,71 +574,4 @@ SET(CMAKE_OBJDUMP /usr/bin/x86_64-w64-mingw32-objdump)
 SET(CMAKE_SYSROOT /usr/x86_64-w64-mingw32)
 ```
 
-#### Build cJSON
-
-Build static and shared libs in one go
-
-```
-git clone --depth 1 -b v1.7.16 https://github.com/DaveGamble/cJSON.git
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B cJSON-build -S cJSON -DCMAKE_BUILD_TYPE=Release -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_AND_STATIC_LIBS=ON -DCMAKE_INSTALL_PREFIX=<your install path>
-cmake --build cJSON-build --target install
-```
-
-#### Build SDL2
-
-Build static and shared libs in one go
-
-```
-git clone --depth 1 -b release-2.28.1 https://github.com/libsdl-org/SDL.git
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B SDL-build -S SDL -DCMAKE_BUILD_TYPE=Release -DSDL_TEST=OFF -DSDL_TESTS=OFF -DSDL_STATIC_PIC=ON -DCMAKE_INSTALL_PREFIX=<your install path>
-cmake --build SDL-build --target install
-```
-
-#### Build SDL2_ttf
-
-to build a static library add `-DBUILD_SHARED_LIBS=OFF` 
-
-```
-git clone --depth 1 --shallow-submodules --recurse-submodules -b release-2.20.2 https://github.com/libsdl-org/SDL_ttf.git
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B SDL_ttf-build -S SDL_ttf -DCMAKE_BUILD_TYPE=Release -DSDL2TTF_HARFBUZZ=ON -DSDL2TTF_FREETYPE=ON -DSDL2TTF_VENDORED=ON -DFT_DISABLE_ZLIB=OFF -DSDL2TTF_SAMPLES=OFF -DCMAKE_INSTALL_PREFIX=<your install path>
-cmake --build SDL_ttf-build --target install
-```
-
-#### libusb (optional)
-
-```
-git clone -b v1.0.26 https://github.com/libusb/libusb.git
-
-TODO
-```
-
-#### FFMPEG (optional)
-
-```
-git clone --depth 1 -b n6.0 https://github.com/FFmpeg/FFmpeg.git
-
-TODO
-```
-
-#### openh264 (optional)
-
-```
-git clone --depth 1 -b v2.3.1 https://github.com/cisco/openh264.git
-
-TODO
-```
-
-#### Build FreeRDP
-
-* Disable USB with `-DCHANNEL_URBDRC=OFF` ([libusb](#libusb-optional) required for `ON`)
-* Enable OpenH264 with `-DWITH_OPENH264=ON`
-* Enable FFMPEG with `-DWITH_FFMPEG=ON -DWITH_SWSCALE=ON -DWITH_DSP_FFMPEG=ON`
-* Build static binaris/libraries with `-DBUILD_SHARED_LIBS=OFF` 
-
-NOTE: Check your c++ compiler/libs are up to date, the ones shipped with debian 12 might lack some features. In that case disable our C++ projecst with `-DWITH_CLIENT_SDL=OFF -DWITH_PROXY_MODULES=OFF`
-
-```
-git clone --depth 1 https://github.com/freerdp/freerdp.git
-cmake -GNinja -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> -B freerdp-build -S freerdp -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<your install path> -DWITH_SERVER=ON -DWITH_SAMPLE=ON -DWITH_PLATFORM_SERVER=OFF -DUSE_UNWIND=OFF
-cmake --build SDL_ttf-build --target install
-```
+then proceed with the build as described in [common](#common-instructions)
