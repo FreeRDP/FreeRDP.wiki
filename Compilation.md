@@ -315,8 +315,8 @@ ninja -C openh264-build install
 * Disable USB with `-DCHANNEL_URBDRC=OFF` ([libusb](#libusb-optional) required for `ON`)
 * Enable OpenH264 with `-DWITH_OPENH264=ON`
 * Enable FFMPEG with `-DWITH_FFMPEG=ON -DWITH_SWSCALE=ON -DWITH_DSP_FFMPEG=ON`
-* Build static binaris/libraries with `-DBUILD_SHARED_LIBS=OFF` 
-* Build fully static (including runtime) with `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded` (windows) `-DCMAKE_FIND_LIBRARY_SUFFIXES=".a"` (others)
+* Build static binaris/libraries with `-DBUILD_SHARED_LIBS=OFF` unless further instructions are available for dependency 
+* Build fully static (including runtime) with `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded` (windows) `set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")` (add to toolchain file, others)
 
 NOTE: Check your c++ compiler/libs are up to date, the ones shipped with debian 12 might lack some features. In that case disable our C++ projecst with `-DWITH_CLIENT_SDL=OFF -DWITH_PROXY_MODULES=OFF`
 
@@ -476,7 +476,7 @@ sudo dnf -y install \
 
 _compilation & installation_
 
-pproceed with the build as described in [common](#common-instructions)
+proceed with the build as described in [common](#common-instructions)
 
 ## Android specifics
 
