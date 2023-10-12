@@ -23,6 +23,10 @@ They default to `OFF` but for compatibility with older software building on `Fre
 
 `xPos` has been renamed to `hotSpotX` and `yPos` has been renamed to `hotSpotY`;
 
+# Const correct API
+
+We´ve corrected the `const` correctness of most function arguments, so some local variables might need adjustment accordingly
+
 # Keyboard Input
 
 `KEYCODE_TYPE_EVDEV` has been renamed to `KEYCODE_TYPE_XKB`, as it previously actually handled `XKB` keycodes, instead of `evdev` keycodes.
@@ -30,3 +34,14 @@ They default to `OFF` but for compatibility with older software building on `Fre
 If you use `GetVirtualKeyCodeFromKeycode()`  or `GetKeycodeFromVirtualKeyCode()` in your FreeRDP2 code and used `KEYCODE_TYPE_EVDEV` for translation between virtual keycodes and XKB keycodes and wish to do that further, change the used keyboard type from `KEYCODE_TYPE_EVDEV` to `KEYCODE_TYPE_XKB`.
 
 Additionally, FreeRDP3 now supports actual translation between `evdev` keycodes and virtual keycodes. If you want to use that translation, use the keyboard type `KEYCODE_TYPE_EVDEV`.
+
+# Client Common
+
+* `rdpSettings* settings` get copied during connection sequence and reset before redirect/reconnect now, so all settings that should survice a reconnect must be set in `PreConnect`
+* Channel loading has been moved from `PreConnect` to `LoadChannels`. This has a default implementation in `client/common` and only step required is removing calls to `freerdp_client_load_addins`
+* channel loading and common client related tasks have now a default implementation in `include/freerdp/client.h`
+  this allows deprecating lots of setup code that was previously required
+  for this the client should create a context containing `rdpClientContext` with a `ClientNew` implementation
+* A new `AuthenticateEx` callback unifies all possible authentication related callbacks replacing and extending the older ones.
+* Removed context related pointers from `freerdp* instance`, like `rdpSettings* settings`, `rdpInput* input`, ...
+* Removed `async-input` and related settings
