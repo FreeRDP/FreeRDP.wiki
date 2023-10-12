@@ -160,7 +160,7 @@ cd FreeRDP
 
 ## Common instructions
 
-See "Build Options":https://github.com/FreeRDP/FreeRDP/wiki/Build-Options for a list of options for `FreeRDP`.
+See [options](options) list of compilation options for `FreeRDP`.
 
 #### Build OpenSSL
 
