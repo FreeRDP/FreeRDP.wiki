@@ -151,12 +151,8 @@ Ensure, that
 
 # Compilation 
 
-First, you'll need to get the sources. Everything below assumes you'll have checked out the FreeRDP sources and you're now in the source dir:
-
-```
-git clone https://github.com/FreeRDP/FreeRDP.git
-cd FreeRDP
-```
+First, you'll need to get the dependencies and sources.
+Follow the next instructions step by step (unless the dependency is already installed on your system)
 
 ## Common instructions
 
