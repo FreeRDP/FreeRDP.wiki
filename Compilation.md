@@ -345,7 +345,10 @@ cmake -GNinja \
     -DWITH_SERVER=ON \
     -DWITH_SAMPLE=ON \
     -DWITH_PLATFORM_SERVER=OFF \
-    -DUSE_UNWIND=OFF
+    -DUSE_UNWIND=OFF \
+    -DWITH_SWSCALE=OFF \
+    -DWITH_FFMPEG=OFF \
+    -DWITH_WEBVIEW=OFF
 cmake --build freerdp-build
 cmake --install freerdp-build
 ```
