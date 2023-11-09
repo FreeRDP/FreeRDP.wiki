@@ -307,7 +307,26 @@ make -j install
 
 Build static and shared libs in one go
 
-TODO: How to configure a toolchain file?
+https://mesonbuild.com/Cross-compilation.html
+
+meson toolchain file
+```
+[binaries]
+c = 'x86_64-w64-mingw32-gcc'
+cpp = 'x86_64-w64-mingw32-g++'
+ar = 'x86_64-w64-mingw32-ar'
+strip = 'x86_64-w64-mingw32-strip'
+exe_wrapper = 'wine64'
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+
+[properties]
+sysroot = '/usr/x86_64-w64-mingw32'
+```
 
 ```
 git clone --depth 1 -b v2.3.1 https://github.com/cisco/openh264.git
