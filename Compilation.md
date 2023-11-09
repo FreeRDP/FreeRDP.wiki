@@ -291,14 +291,16 @@ cmake --install libusb-cmake-build
 
 #### FFMPEG (optional)
 
+see https://trac.ffmpeg.org/wiki/CompilationGuide/CrossCompilingForWindows for instructions
+
 ```
 git clone --depth 1 -b n6.0 https://github.com/FFmpeg/FFmpeg.git
 
-TODO
-until this is updated deactivate during FreeRDP build with:
--DWITH_FFMPEG=OFF -DWITH_SWSCALE=OFF
-
-or figure out how to compile for your platform (and maybe create a pull request/issue with updated instructions)
+mkdir ffmpeg-build
+cd ffmpeg-build
+../FFmpeg/configure --arch=x86_64 --target-os=mingw64 --cross-prefix=x86_64-w64-mingw32- --prefix=<your install dir>
+make -j
+make -j install
 ```
 
 #### openh264 (optional)
