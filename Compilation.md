@@ -590,6 +590,11 @@ SET(CMAKE_OBJCOPY /usr/bin/x86_64-w64-mingw32-objcopy)
 SET(CMAKE_OBJDUMP /usr/bin/x86_64-w64-mingw32-objdump)
 
 SET(CMAKE_SYSROOT /usr/x86_64-w64-mingw32)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 ```
 
 then proceed with the build as described in [common](#common-instructions)
