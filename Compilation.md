@@ -166,7 +166,7 @@ See [options](#options) list of compilation options for `FreeRDP`.
 ```
 git clone -b openssl-3.1.1 https://github.com/openssl/openssl.git
 cd openssl
-./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=<your install path>
+./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=<your install path> --libdir=<lib|lib64>
 make -j build_sw
 make -j install_sw
 ```
