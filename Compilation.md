@@ -171,6 +171,23 @@ make -j build_sw
 make -j install_sw
 ```
 
+#### Build zlib
+
+Build static and shared lib
+
+```
+git clone --depth 1 -b uriparser-0.9.7 https://github.com/uriparser/uriparser.git
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B zlib-build \
+    -S zlib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> 
+cmake --build zlib-build
+cmake --install zlib-build
+```
+
 #### Build uriparser
 
 Build static or shared lib, set `-DBUILD_SHARED_LIBS=ON|OFF` accordingly
