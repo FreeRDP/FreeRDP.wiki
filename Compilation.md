@@ -176,7 +176,7 @@ make -j install_sw
 Build static and shared lib
 
 ```
-git clone --depth 1 -b uriparser-0.9.7 https://github.com/uriparser/uriparser.git
+git clone --depth 1 -b v1.3 https://github.com/madler/zlib.git
 cmake -GNinja \
     -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
     -B zlib-build \
