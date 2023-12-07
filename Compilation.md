@@ -549,6 +549,13 @@ To build first simply run:
   --openh264-ndk <path_to_ndk_15c> \
   --conf android-build-release.conf
 ```
+
+the script can be found in the repo:
+
+[android-build-freerdp.sh](https://github.com/FreeRDP/FreeRDP/blob/master/scripts/android-build-freerdp.sh)
+
+configuration file examples at [android-build.conf](https://github.com/FreeRDP/FreeRDP/blob/master/scripts/android-build.conf)
+
 for the native dependency build and then open the project in AndroidStudio / run `./gradlew` just like with any other android project.
 
 ## macOS Specifics
