@@ -533,7 +533,7 @@ sudo dnf -y install \
 
 _compilation & installation_
 
-proceed with the build as described in [common](#common-instructions)
+proceed with the build as described in [Build FreeRDP](#build-freerdp)
 
 ## Android specifics
 
