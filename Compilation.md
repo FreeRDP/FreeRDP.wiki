@@ -114,31 +114,32 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
 * `uriparser` for parsing clipboard urls (optional, linux only)
 * `libusb` for raw USB redirection
 * Sound (microphone and playback) requires a encoder/decoder for various formats. That can be:
-    ** `FFMPEG` does all encoding/decoding
-    ** Use `gsm`, `faad2`, `faac` for `GSM` and `AAC` support
-    ** Use `soxr`for sound resampling 
+    * `FFMPEG` does all encoding/decoding
+    * Use `gsm`, `faad2`, `faac` for `GSM` and `AAC` support
+    * Use `soxr`for sound resampling 
+
 * Video decoders (For GFX H264 and `/video` redirection support):
-    ** `H264` can be supported though
-        *** `OpenH264` (working only with `1.8.0` until https://github.com/cisco/openh264/issues/3476 is resolved)
-        *** `FFMPEG`
+    * `H264` can be supported though
+        * `OpenH264` (working only with `1.8.0` until https://github.com/cisco/openh264/issues/3476 is resolved)
+        * `FFMPEG`
 * Image scalers (for `smart-sizing` and some HighDPI features of RDP)
-    ** `swscale`
-    ** `cairo`
+    * `swscale`
+    * `cairo`
 * Old (Windows 7) style media redirection (deactivated by default) also requires:
-    ** GStreamer (0.1 or 1.0)
+    * GStreamer (0.1 or 1.0)
 * Platform/feature dependent options:
-    ** Android MediaCodec (h264)
-    ** Windows MediaFramework (h264)
-    ** ALSA (sound)
-    ** PULSE (sound)
-    ** OSS (sound)
-    ** CUPS (printing)
-    ** FUSE (file clipboard)
-    ** ICU (unicode)
-    ** OPENSLES (sound)
-    ** PCSC (smartcard)
-    ** cJSON (AVD/AAD auth)
-    ** libsdl2-ttf and libsdl2 (SDL client)
+    * Android MediaCodec (h264)
+    * Windows MediaFramework (h264)
+    * ALSA (sound)
+    * PULSE (sound)
+    * OSS (sound)
+    * CUPS (printing)
+    * FUSE (file clipboard)
+    * ICU (unicode)
+    * OPENSLES (sound)
+    * PCSC (smartcard)
+    * cJSON (AVD/AAD auth)
+    * libsdl2-ttf and libsdl2 (SDL client)
 
 #### Legacy issues (`rc4`, md4`, `md5`)
 
@@ -670,7 +671,7 @@ cmake --install freerdp
 
 
 1. Start a visual studio command prompt (or windows sdk prompt) (`vcvars_all.bat`)
-** Ensure the correct environment is used (32 or 64 bit)
+    * Ensure the correct environment is used (32 or 64 bit)
 1. Ensure `meson`, `cmake`, `ninja`, `nasm`, `perl` and `git` are in your `PATH`
 1. from that prompt then proceed with the build as described in [common](#common-instructions)
 
