@@ -416,6 +416,15 @@ sudo apt-get install \
     cdbs \
     dpkg-dev \
     cmake \
+    cmake-curses-gui \
+    clang-format \
+    ccache \
+    opencl-c-headers \
+    ocl-icd-opencl-dev \
+    libmp3lame-dev \
+    libopus-dev \
+    libsoxr-dev \
+    libpam0g-dev \
     pkg-config \
     xmlto \
     libssl-dev \
@@ -484,6 +493,14 @@ sudo dnf -y install \
     gsm-devel \
     gcc \
     cmake \
+    ccache \
+    git-clang-format \
+    pam-devel \
+    fuse3-devel \
+    opus-devel \
+    lame-devel \
+    ocl-icd-devel \
+    docbook-style-xsl \
     openssl-devel \
     libX11-devel \
     libXext-devel \
