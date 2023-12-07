@@ -455,7 +455,7 @@ sudo apt-get install \
     libcairo2-dev \
     libavutil-dev \
     libavcodec-dev \
-    libavresample-dev \
+    libswresample-dev \
     libwebkit2gtk-4.0-dev \
     libpkcs11-helper1-dev
 ```
