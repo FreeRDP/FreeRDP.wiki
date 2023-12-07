@@ -444,11 +444,11 @@ sudo apt-get install \
     libfaad-dev \
     libfaac-dev \
     libsdl2-dev \
-    libsdl2-tty-dev \
+    libsdl2-ttf-dev \
     libcjson-dev \
     libpkcs11-helper-dev \
     liburiparser-dev \
-    libkrb5-multidev \
+    libkrb5-dev \
     libsystemd-dev \
     libfuse3-dev \
     libswscale-dev \
