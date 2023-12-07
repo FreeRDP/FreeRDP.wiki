@@ -405,7 +405,9 @@ cmake --install freerdp-build
 
 _debian based_
 
-the following installs all (even optional) libraries to build everything `FreeRDP` is capable of supporting:
+1. ensure you have enabled `contrib non-free` on `debian` in `/etc/apt/sources.list`
+1. ensure you have enabled `universe multiverse` on `ubuntu` in `/etc/apt/sources.list`
+1. the following installs all (even optional) libraries to build everything `FreeRDP` is capable of supporting:
 
 ```
 sudo apt-get install \
@@ -481,6 +483,9 @@ sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel 
 ```
 
 _Fedora 39 and close relatives_
+
+1. ensure you have 3rdparty repositories enabled
+1. the following installs all required dependencies (even optional ones) to build `FreeRDP`:
 
 ```
 sudo dnf -y install \
