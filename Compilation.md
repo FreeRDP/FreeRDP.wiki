@@ -472,16 +472,6 @@ sudo apt-get install \
     libpkcs11-helper1-dev
 ```
 
-_rhel based_
-
-TODO: review and update missing
-
-```
-sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel libXinerama-devel libXcursor-devel \
-  libXi-devel libXdamage-devel libXv-devel libxkbfile-devel alsa-lib-devel cups-devel ffmpeg-devel glib2-devel libusb-devel \
-  faad2-devel pulseaudio-libs-devel gsm-devel faac-devel
-```
-
 _Fedora 39 and close relatives_
 
 1. ensure you have 3rdparty repositories enabled
