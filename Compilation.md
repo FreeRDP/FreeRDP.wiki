@@ -471,7 +471,7 @@ sudo yum install gcc cmake ninja-build openssl-devel libX11-devel libXext-devel 
   faad2-devel pulseaudio-libs-devel gsm-devel faac-devel
 ```
 
-_Fedora 38 and close relatives_
+_Fedora 39 and close relatives_
 
 ```
 sudo dnf -y install \
@@ -481,8 +481,6 @@ sudo dnf -y install \
     libuuid-devel \
     pulseaudio-libs-devel \
     gcc-c++ libXrandr-devel \
-    faac-devel \
-    faad2-devel \
     gsm-devel \
     gcc \
     cmake \
@@ -496,8 +494,13 @@ sudo dnf -y install \
     libXv-devel \
     libxkbfile-devel \
     alsa-lib-devel \
-    ffmpeg-devel \
-    libusb-devel \
+    openh264-devel \
+    libavcodec-free-devel \
+    libavformat-free-devel \
+    libavutil-free-devel \
+    libswresample-free-devel \
+    libswscale-free-devel \
+    libusb1-devel \
     uriparser-devel \
     SDL2-devel \
     SDL2_ttf-devel \
@@ -506,7 +509,6 @@ sudo dnf -y install \
     krb5-devel \
     cjson-devel \
     cairo-devel \
-    libswscale-free-devel \
     soxr-devel \
     wayland-devel \
     wayland-protocols-devel
