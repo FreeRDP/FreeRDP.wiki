@@ -174,7 +174,7 @@ make -j install_sw
 
 #### LibreSSL
 
-As an alternative to OpenSSL LibreSSL can be used.
+As an alternative to `OpenSSL` `LibreSSL` can be used.
 Add `-DWITH_LIBRESSL=ON` to your `FreeRDP` build to force detection of `LibreSSL`
 
 Build static or shared lib, set `-DBUILD_SHARED_LIBS=ON|OFF` accordingly
@@ -187,7 +187,9 @@ cmake -GNinja \
     -S libressl \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
-    -DCMAKE_INSTALL_PREFIX=<your install path> 
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DLIBRESSL_APPS=OFF \
+    -DLIBRESSL_TESTS=OFF
 cmake --build libressl-build
 cmake --install libressl-build
 ```
