@@ -624,6 +624,8 @@ sudo dnf install mingw64-zlib.noarch mingw64-winpthreads.noarch mingw64-pixman.n
 ```
 SET(CMAKE_SYSTEM_NAME Windows)
 
+SET(CMAKE_SYSTEM_PROCESSOR amd64)
+
 SET(CMAKE_C_COMPILER /usr/bin/x86_64-w64-mingw32-gcc)
 SET(CMAKE_CXX_COMPILER /usr/bin/x86_64-w64-mingw32-g++)
 SET(CMAKE_RC_COMPILER_INIT /usr/bin/x86_64-w64-mingw32-windres)
