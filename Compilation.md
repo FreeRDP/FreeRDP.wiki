@@ -172,6 +172,26 @@ make -j build_sw
 make -j install_sw
 ```
 
+#### LibreSSL
+
+As an alternative to OpenSSL LibreSSL can be used.
+Add `-DWITH_LIBRESSL=ON` to your `FreeRDP` build to force detection of `LibreSSL`
+
+Build static or shared lib, set `-DBUILD_SHARED_LIBS=ON|OFF` accordingly
+
+```
+git clone -b v3.8.2 https://github.com/libressl/portable.git libressl
+cmake -GNinja \
+    -DCMAKE_TOOLCHAIN_FILE=<full path to toolchain.cmake> \
+    -B libressl-build \
+    -S libressl \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
+    -DCMAKE_INSTALL_PREFIX=<your install path> 
+cmake --build libressl-build
+cmake --install libressl-build
+```
+
 #### Build zlib
 
 Build static and shared lib
@@ -184,7 +204,9 @@ cmake -GNinja \
     -S zlib \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
-    -DCMAKE_INSTALL_PREFIX=<your install path> 
+    -DCMAKE_INSTALL_PREFIX=<your install path> \
+    -DLIBRESSL_APPS=OFF \
+    -DLIBRESSL_TESTS=OFF 
 cmake --build zlib-build
 cmake --install zlib-build
 ```
