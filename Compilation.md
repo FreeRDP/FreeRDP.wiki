@@ -674,4 +674,12 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 ```
 
+For `CMake` based projects you need to add the following to your command line (or add to the toolchain with the `set(VARIABLE_NAME <install prefix>)` syntax) to control installation and library search locations:
+
+```
+-DCMAKE_INSTALL_PREFIX=<install path> \
+-DCMAKE_PREFIX_PATHS=<install path> \
+-DCMAKE_FIND_ROOT_PATH=<install path> 
+```
+
 then proceed with the build as described in [common](#common-instructions)
