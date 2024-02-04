@@ -141,7 +141,7 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
     * `cJSON` (AVD/AAD auth)
     * `libsdl2-ttf`, `libsdl2-image` and `libsdl2` (SDL client)
 
-#### Legacy issues (`rc4`, md4`, `md5`)
+#### Legacy issues (`rc4`, `md4`, `md5`)
 
 `RDP` uses a couple of legacy algorithms deep within the protocol which might lead to problems at runtime.
 Ensure, that
