@@ -1,3 +1,12 @@
+## Connect takes a very long time (~1 minute)
+
+1. there are entries like `[07:00:01:911] [1076502:00106d17] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "YY" [-1765328230])` ?
+
+-> check your `/etc/krb5.conf`.
+FreeRDP now supports kerberos authentication and from bug reports we know that there are a lot of systems with broken `KDC` entries that are not reachable around.
+* Remove these entries and the kerberos connect will fail fast and you will no longer see such delays.
+* if you do not use kerberos anywhere else you can also just remove the file (an empty configuration is fine for `FreeRDP`) (best rename the file so you can switch back if you should need it again)
+
 ## Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
 
 Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
