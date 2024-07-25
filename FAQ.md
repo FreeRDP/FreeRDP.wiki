@@ -7,7 +7,7 @@ FreeRDP now supports kerberos authentication and from bug reports we know that t
 * Remove these entries and the kerberos connect will fail fast and you will no longer see such delays.
 * if you do not use kerberos anywhere else you can also just remove the file (an empty configuration is fine for `FreeRDP`) (best rename the file so you can switch back if you should need it again)
 
--> If nothing else helps you can try `/auth-pkg-list:!kerberos` (or `'/auth-pkg-list:!kerberos'` if you need to escape `!`
+-> If nothing else helps you can try `/auth-pkg-list:!kerberos` (or `'/auth-pkg-list:!kerberos'` if you need to escape `!`)
 
 ## Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
 
