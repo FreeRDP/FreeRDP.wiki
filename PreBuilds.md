@@ -26,7 +26,7 @@ for more details see [https://flatpak.org/setup/](https://flatpak.org/setup/)
 
 
 # Windows
-* [https://cloudbase.it/freerdp-for-windows-nightly-builds/](https://cloudbase.it/freerdp-for-windows-nightly-builds/)
+* ~~~ [https://cloudbase.it/freerdp-for-windows-nightly-builds/](https://cloudbase.it/freerdp-for-windows-nightly-builds/) ~~~ looks no longer maintained
 * Nightly static builds of wfreerdp for 32 and 64 bit: https://ci.freerdp.com/job/freerdp-nightly-windows/
 
 # Mac
