@@ -1,4 +1,4 @@
-[Manuals](https://github.com/awakecoding/FreeRDP-Manuals) (outdated!)
+[Manuals](https://github.com/awakecoding/FreeRDP-Manuals) (**outdated!**)
 
 the following links are outdated but kept for reference.
 **DO NOT RELY ON THEM!**
