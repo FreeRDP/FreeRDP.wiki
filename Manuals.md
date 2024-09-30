@@ -1,6 +1,7 @@
 [Manuals](https://github.com/awakecoding/FreeRDP-Manuals) (**outdated!**)
 
 the following links are outdated but kept for reference.
+
 **DO NOT RELY ON THEM!**
 
 current documentation can be found in the `manpage` for the application or with `/help`
