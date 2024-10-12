@@ -45,3 +45,9 @@ Additionally, FreeRDP3 now supports actual translation between `evdev` keycodes 
 * A new `AuthenticateEx` callback unifies all possible authentication related callbacks replacing and extending the older ones.
 * Removed context related pointers from `freerdp* instance`, like `rdpSettings* settings`, `rdpInput* input`, ...
 * Removed `async-input` and related settings
+
+## Migrate existing clients
+Much common client code has been moved to a *client common* module.
+For existing clients, you should:
+1. base your custom struct fields on `rdpClientContext` instead of `rdpContext`
+1. use the `freerdp_client_context_new` and `freerdp_client_context_free` which already set up client common context internally
