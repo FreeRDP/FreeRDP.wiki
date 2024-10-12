@@ -51,3 +51,5 @@ Much common client code has been moved to a *client common* module.
 For existing clients, you should:
 1. base your custom struct fields on `rdpClientContext` instead of `rdpContext`
 1. use the `freerdp_client_context_new` and `freerdp_client_context_free` which already set up client common context internally
+1. call `freerdp_client_OnChannelConnectedEventHandler` and `freerdp_client_OnChannelDisconnectedEventHandler` for channels you don´t handle in your client yourself.
+1. Remove channel setup code for channels handled in `freerdp_client_OnChannelConnectedEventHandler` in your own handler
