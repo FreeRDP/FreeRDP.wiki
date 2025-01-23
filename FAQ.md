@@ -17,6 +17,18 @@ Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern
 
 * Try adding `/tls-seclevel:1` ( or `/tls-seclevel:0` depending on distribution) to enable `OpenSSL` legacy and a security level low enough for the connection to work
 
+### ERRCONNECT_TLS_CONNECT_FAILED 
+
+If you have issues and the above fix does not help try to check if your `openssl` can connect to the target with
+```
+openssl s_client -connect server.name:3389
+```
+
+if that command fails to establish a connection it might be due to:
+1. No network connection between the host and target
+1. No `RDP` server running on the target (or blocked by firewall rules)
+1. No common ciphers supported (for example, the server uses outdated `TLS 1.0` while you are on latest & greatest `SSL` which do no longer allow `TLS 1.0`)
+
 ## Mouse Wheel not working with wlfreerdp under KDE/Wayland
 
 It is necessary to put the scrolling speed to 5 or higher in the KDE mouse settings. Otherwise there is a weird behaviour, that scrolling is not recognized by MS-Windows.
