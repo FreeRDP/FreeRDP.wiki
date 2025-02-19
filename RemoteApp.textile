@@ -16,7 +16,7 @@ h1. Virtual Channels
 
 Even though [MS-RDPERP] mentions a single virtual channel, "rail", the packet capture shows the client registering "rail", "rail_ri" and "rail_wi".
 
-More details about "rail_ri" and "rail_wi" can be found on this "page":http://social.msdn.microsoft.com/Forums/en-US/os_windowsprotocols/thread/d91b20a2-96af-406c-aa56-085058a0af44/.
+More details about "rail_ri" and "rail_wi" can be found on this "page":https://learn.microsoft.com/en-us/archive/msdn-technet-forums/d91b20a2-96af-406c-aa56-085058a0af44.
 
 h1. Usage
 
