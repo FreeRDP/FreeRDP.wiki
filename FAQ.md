@@ -17,6 +17,8 @@ Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern
 
 * Try adding `/tls-seclevel:1` ( or `/tls-seclevel:0` depending on distribution) to enable `OpenSSL` legacy and a security level low enough for the connection to work
 
+NOTE: With `FreeRDP 3.x` the command changed to `/tls:seclevel:0` 
+
 ### ERRCONNECT_TLS_CONNECT_FAILED 
 
 If you have issues and the above fix does not help try to check if your `openssl` can connect to the target with
