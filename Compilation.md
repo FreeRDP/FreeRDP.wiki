@@ -584,7 +584,6 @@ To build first simply run:
 ./scripts/android-build-freerdp.sh \
   --ndk <path_to_ndk> \
   --sdk <path_to_sdk> \
-  --openh264-ndk <path_to_ndk_15c> \
   --conf android-build-release.conf
 ```
 
