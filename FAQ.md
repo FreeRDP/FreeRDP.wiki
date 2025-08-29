@@ -9,7 +9,7 @@ FreeRDP now supports kerberos authentication and from bug reports we know that t
 
 -> There was a report that `DNS` with HighAvailability broker setups is not kerberos friendly, see https://github.com/FreeRDP/FreeRDP/issues/6508
 
--> If nothing else helps you can try `/auth-pkg-list:!kerberos` (or `'/auth-pkg-list:!kerberos'` if you need to escape `!`)
+-> If nothing else helps you can try `/auth-pkg-list:!kerberos,!u2u` (or `'/auth-pkg-list:!kerberos,!u2u'` if you need to escape `!`)
 
 ## Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
 
