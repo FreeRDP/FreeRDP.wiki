@@ -11,6 +11,10 @@ FreeRDP now supports kerberos authentication and from bug reports we know that t
 
 -> If nothing else helps you can try `/auth-pkg-list:!kerberos,!u2u` (or `'/auth-pkg-list:!kerberos,!u2u'` if you need to escape `!`)
 
+In any case:
+* If you configured this yourself or your admin, check your kerberos configuration!
+* If you use defaults provided by your distribution file bug reports, this is not acceptable behavior for a kerberos (default) configuration.
+
 ## Windows 7 (ERRCONNECT_TLS_CONNECT_FAILED)
 
 Windows 7 uses outdated `sha1` hash for certificates. This is disabled by modern linux systems, so you can not connect with a failure of `ERRCONNECT_TLS_CONNECT_FAILED`
