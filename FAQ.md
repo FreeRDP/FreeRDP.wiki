@@ -1,3 +1,7 @@
+## Smartcard logon
+
+See https://www.hardening-consulting.com/en/posts/20231004-smartcard-logon.html for a guide.
+
 ## Connect takes a very long time (~1 minute)
 
 1. there are entries like `[07:00:01:911] [1076502:00106d17] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "YY" [-1765328230])` ?
