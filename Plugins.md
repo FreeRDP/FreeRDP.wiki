@@ -1,3 +1,7 @@
+# This page is outdated
+
+** Use command line help `/?` or `manpage` instead
+
 **This page is not completed**
 
 Command line syntax has massively changed, which also affects plugins. This page needs updating. See [CommandLineInterface](https://github.com/FreeRDP/FreeRDP/wiki/CommandLineInterface)
