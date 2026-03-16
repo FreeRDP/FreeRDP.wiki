@@ -2,6 +2,8 @@
 
 ** Use command line help `/?` or `manpage` instead
 
+# Help only valid for `FreeRDP 1.x`
+
 **This page is not completed**
 
 Command line syntax has massively changed, which also affects plugins. This page needs updating. See [CommandLineInterface](https://github.com/FreeRDP/FreeRDP/wiki/CommandLineInterface)
