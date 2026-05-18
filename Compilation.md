@@ -581,19 +581,9 @@ proceed with the build as described in [Build FreeRDP](#build-freerdp)
 
 To build first simply run:
 ```
-./scripts/android-build-freerdp.sh \
-  --ndk <path_to_ndk> \
-  --sdk <path_to_sdk> \
-  --conf android-build-release.conf
+./gradlew assembleDebug
 ```
-
-the script can be found in the repo:
-
-[android-build-freerdp.sh](https://github.com/FreeRDP/FreeRDP/blob/master/scripts/android-build-freerdp.sh)
-
-configuration file examples at [android-build.conf](https://github.com/FreeRDP/FreeRDP/blob/master/scripts/android-build.conf)
-
-for the native dependency build and then open the project in AndroidStudio / run `./gradlew` just like with any other android project.
+from `client/Android/Studio` subfolder or open in `Android Studio`
 
 ## macOS Specifics
 
