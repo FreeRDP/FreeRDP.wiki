@@ -30,8 +30,8 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
 * `WITH_SMARTCARD_PCSC` Enable smartcard PCSC backend `ON`
 * `WITH_OPENSC_PKCS11_LINKED` Directly link opensc-pkcs11 `OFF`
 * `WITH_DEBUG_SCHANNEL` Compile support for SCHANNEL debug `OFF`
-* `WITH_KRB5` Compile support for kerberos authentication. ${KRB5_DEFAULT}`
-* `WITH_KRB5_NO_NTLM_FALLBACK` Do not fall back to NTLM if no kerberos ticket available OFF` WITH_KRB5 `OFF`
+* `WITH_KRB5` Compile support for kerberos authentication. `${KRB5_DEFAULT}`
+* `WITH_KRB5_NO_NTLM_FALLBACK` Do not fall back to NTLM if no kerberos ticket available `OFF` WITH_KRB5 `OFF`
 * `USE_UNWIND` Use unwind.h to generate backtraces `ON`
 * `WITH_LODEPNG` build WinPR with PNG support `OFF`
 * `WITH_LIBRARY_VERSIONING` Use library version triplet `ON`
@@ -40,44 +40,44 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
 * `WITH_VERBOSE_WINPR_ASSERT` Compile with verbose WINPR_ASSERT. `ON`
 * `WITH_WINPR_TOOLS` Build WinPR helper binaries `ON`
 * `WITH_WINPR_DEPRECATED` Build WinPR deprecated symbols `OFF`
-* `WITH_DEBUG_THREADS` Print thread debug messages, enables handle dump ${DEFAULT_DEBUG_OPTION}`
-* `WITH_DEBUG_EVENTS` Print event debug messages, enables handle dump ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_THREADS` Print thread debug messages, enables handle dump `${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_EVENTS` Print event debug messages, enables handle dump `${DEFAULT_DEBUG_OPTION}`
 * `WITH_DEBUG_SYMBOLS` Pack debug symbols to installer `OFF`
-* `WITH_NATIVE_SSPI` Use native SSPI modules ${NATIVE_SSPI}`
+* `WITH_NATIVE_SSPI` Use native SSPI modules `${NATIVE_SSPI}`
 * `WITH_SMARTCARD_INSPECT` Enable SmartCard API Inspector `OFF`
-* `WITH_DEBUG_MUTEX` Print mutex debug messages ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_MUTEX` Print mutex debug messages `${DEFAULT_DEBUG_OPTION}`
 * `WITH_INTERNAL_RC4` Use compiled in rc4 functions instead of OpenSSL/MBedTLS `OFF`
 * `WITH_INTERNAL_MD4` Use compiled in md4 hash functions instead of OpenSSL/MBedTLS `OFF`
 * `WITH_INTERNAL_MD5` Use compiled in md5 hash functions instead of OpenSSL/MBedTLS `OFF`
-* `WITH_UNICODE_BUILTIN ` Use built-in Unicode conversion (don't use system-provided libraries` `OFF`
+* `WITH_UNICODE_BUILTIN` Use built-in Unicode conversion (don't use system-provided libraries `OFF`
 * `SSPI_DLL` Define and export SSPI API symbols for usage as a Windows SSPI DLL replacement `OFF`
-* `WITH_DEBUG_NTLM` Print NTLM debug messages ${DEFAULT_DEBUG_OPTION}`
-* `WITH_DEBUG_NLA` Print authentication related debug messages. ${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_NTLM` Print NTLM debug messages `${DEFAULT_DEBUG_OPTION}`
+* `WITH_DEBUG_NLA` Print authentication related debug messages. `${DEFAULT_DEBUG_OPTION}`
 * `WITH_POLL` Check for and include poll.h `ON`
-* `WITH_PKCS11` encryption, certificate validation, hashing functions ${PKCS11_DEFAULT}`
+* `WITH_PKCS11` encryption, certificate validation, hashing functions `${PKCS11_DEFAULT}`
 * `BUILD_SHARED_LIBS` Build shared libraries `ON`
 * `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
 * `BUILD_TESTING` Build library unit tests `ON`
 * `WITH_LIBRARY_VERSIONING` Use library version triplet `ON`
-* `UWAC_HAVE_PIXMAN_REGION` Use PIXMAN or FreeRDP for region calculations` NOT FREERDP_UNIFIED_BUILD`
+* `UWAC_HAVE_PIXMAN_REGION` Use PIXMAN or FreeRDP for region calculations ` NOT FREERDP_UNIFIED_BUILD`
 * `BUILD_TESTING` Build automated tests. `ON`
 * `WITH_WEBVIEW` Build with WebView support for AAD login popup browser `OFF`
 * `WITH_WEBVIEW_QT` Build with QtWebEngine support for AAD login broweser popup `OFF`
 * `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
 * `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
-* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (`-fPIC` or `-fPIE` `ON`
 * `WITH_DEBUG_SDL_EVENTS` [dangerous, not for release builds!] Debug SDL events `OFF`
 * `WITH_DEBUG_SDL_KBD_EVENTS` [dangerous, not for release builds!] Debug SDL keyboard events `OFF`
-* `WITH_WIN_CONSOLE` Build ${PROJECT_NAME} with console support `ON`
-* `WITH_WINDOWS_CERT_STORE` Build ${MODULE_NAME} with additional certificate validation against windows certificate store `ON`
-* `WITH_WIN_CONSOLE` Build ${MODULE_NAME} with console support `OFF`
-* `WITH_PROGRESS_BAR` Build ${MODULE_NAME} with connect progress bar (Windows 7+ or 2008 R2+` `ON`
+* `WITH_WIN_CONSOLE` Build `${PROJECT_NAME}` with console support `ON`
+* `WITH_WINDOWS_CERT_STORE` Build `${MODULE_NAME}` with additional certificate validation against windows certificate store `ON`
+* `WITH_WIN_CONSOLE` Build `${MODULE_NAME}` with console support `OFF`
+* `WITH_PROGRESS_BAR` Build `${MODULE_NAME}` with connect progress bar (`Windows 7+` or `2008 R2+` `ON`
 * `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
 * `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
-* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (`-fPIC` or `-fPIE` `ON`
 * `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
 * `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
-* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (`-fPIC` or `-fPIE` `ON`
 * `WITH_XINERAMA` [X11] enable xinerama `ON`
 * `WITH_XEXT` [X11] enable Xext `ON`
 * `WITH_XCURSOR` [X11] enalbe Xcursor `ON`
@@ -88,16 +88,16 @@ The list is not updated regularily, so check the `CMakeLists.txt` files for `opt
 * `WITH_XFIXES` [X11] enable Xfixes `ON`
 * `WITH_CLIENT_INTERFACE` Build clients as a library with an interface `OFF`
 * `WITH_CLIENT_MAC` Build native mac client `ON`
-* `WITH_FUSE` Build clipboard with FUSE file copy support ${OPT_FUSE_DEFAULT}`
+* `WITH_FUSE` Build clipboard with FUSE file copy support `${OPT_FUSE_DEFAULT}`
 * `CMAKE_COLOR_MAKEFILE` colorful CMake makefile `ON`
 * `CMAKE_VERBOSE_MAKEFILE` verbose CMake makefile `ON`
-* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (-fPIC or -fPIE` `ON`
-* `WITH_X11` build X11 client/server ${OPT_DEFAULT_VAL}`
-* `CMAKE_INTERPROCEDURAL_OPTIMIZATION` Enable LTO linking TRUE`
+* `CMAKE_POSITION_INDEPENDENT_CODE` build with position independent code (`-fPIC` or `-fPIE` `ON`
+* `WITH_X11` build X11 client/server `${OPT_DEFAULT_VAL}`
+* `CMAKE_INTERPROCEDURAL_OPTIMIZATION` Enable LTO linking `TRUE`
 * `WITH_SMARTCARD_EMULATE` Emulate smartcards instead of redirecting readers `OFF`
 * `WITH_FREERDP_DEPRECATED` Build FreeRDP deprecated symbols `OFF`
 * `WITH_FREERDP_DEPRECATED_COMMANDLINE` Build FreeRDP deprecated command line options `OFF`
-* `BUILD_SHARED_LIBS` Build shared libraries ${LIB_DEFAULT}`
+* `BUILD_SHARED_LIBS` Build shared libraries `${LIB_DEFAULT}`
 * `EXPORT_ALL_SYMBOLS` Export all symbols form library `OFF`
 * `WITH_AAD` Compile with support for Azure AD authentication `ON`
 * `WITH_OPENH264_LOADING` Use LoadLibrary to load openh264 at runtime `OFF`
