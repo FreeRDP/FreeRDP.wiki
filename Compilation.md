@@ -166,6 +166,8 @@ To ease configuration for common configurations we provide a [CMakePresets.txt](
   * `full-client` Build the library and client binaries
   * `full-binaries` Build the library and all binaries
 
+To use a preset run the usual `CMake` configuration with `cmake --preset=minimal-library -S. -Bbuildidr ...`
+
 # Compilation 
 
 First, you'll need to get the dependencies and sources.
