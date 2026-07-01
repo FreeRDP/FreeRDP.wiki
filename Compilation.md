@@ -2,6 +2,7 @@
 
 * [Options](#Options)
 * [Dependencies](#dependencies)
+* [CMake presets](#presets)
 * [Compilation](#compilation)
   * [common](#common-instructions)
   * [Linux](#linux-specifics)
@@ -149,6 +150,21 @@ Ensure, that
   * Also ensure you have the correct runtime configuration that allows these hashes
 
 1. Compile in `rc4`, `md4` or `md5` with `WITH_INTERNAL_RC4`, `WITH_INTERNAL_MD4` or `WITH_INTERNAL_MD5`
+
+# Presets
+
+To ease configuration for common configurations we provide a [CMakePresets.txt](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html) with (at least) the following presets to choose:
+
+* `minimal` - Build with a minimal set of external dependencies
+  * `minimal-library` Build the library without binaries
+  * `minimal-server` Build the library and server binaries
+  * `minimal-client` Build the library and client binaries
+  * `minimal-binaries` Build the library and all binaries
+* `full` - Build with a full set of external dependencies
+  * `full-library` Build the library without binaries
+  * `full-server` Build the library and server binaries
+  * `full-client` Build the library and client binaries
+  * `full-binaries` Build the library and all binaries
 
 # Compilation 
 
