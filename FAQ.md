@@ -53,14 +53,14 @@ See https://github.com/FreeRDP/FreeRDP/issues/5972
 
 ## Connect to Azure Virtual Desktop (AVD)
 
-You will need at least FreeRDP 3.0-beta or a upstream developement build
-
 First you need to get the rdpw file from the webportal.
 
 Log into https://client.wvd.microsoft.com/arm/webclient/v2/index.html
 
-Set the resource launch method to "Download the rdp file"
-![screenshot](https://user-images.githubusercontent.com/16671433/253764177-911f3877-e46f-47af-bbe9-ed19146c0a90.png)
+[update] https://github.com/FreeRDP/FreeRDP/issues/13094#issuecomment-5058825883
+
+~~Set the resource launch method to "Download the rdp file"
+![screenshot](https://user-images.githubusercontent.com/16671433/253764177-911f3877-e46f-47af-bbe9-ed19146c0a90.png)~~
 
 Then you can launch the session by calling
 
